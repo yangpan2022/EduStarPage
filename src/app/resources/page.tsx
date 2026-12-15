@@ -3,7 +3,7 @@ import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import { T } from "@/components/T";
 import { PageBanner } from "@/components/sections";
-import { FaBook, FaCalendarAlt, FaChevronRight, FaClipboardCheck, FaTrophy } from "react-icons/fa";
+import { FaBook, FaCalendarAlt, FaSpellCheck, FaChevronRight, FaClipboardCheck, FaTrophy } from "react-icons/fa";
 
 export const metadata: Metadata = {
   title: "Resources",
@@ -30,6 +30,16 @@ const resources = [
     descriptionZh: "选择小学、中学或 IB 题库；校园内网 IB 题库现已开放。",
     href: "/questionbank",
     Icon: FaBook,
+    available: true,
+  },
+  {
+    titleEn: "IELTS Vocab Quest",
+    titleZh: "雅思词汇闯关",
+    descriptionEn:
+      "5,500+ words from Cambridge IELTS 14–19 in 7 levels, with daily goals, spaced repetition and games. Installable on your phone.",
+    descriptionZh: "剑桥雅思 14–19 真题 5,500+ 词汇，分 7 级，含每日目标、间隔复习与小游戏，可安装到手机。",
+    href: "/resources/ielts-vocab",
+    Icon: FaSpellCheck,
     available: true,
   },
   {
