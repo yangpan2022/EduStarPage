@@ -1,0 +1,202 @@
+.guide {
+  font-size: 1.05rem;
+  line-height: 1.8;
+  color: #303754;
+}
+.guide p,
+.guide ul,
+.guide ol {
+  margin: 1.15rem 0;
+}
+.guide > p:first-child {
+  font-size: 1.2rem;
+  color: var(--color-navy);
+  margin-top: 2rem;
+}
+.guide h2 {
+  font-size: 1.55rem;
+  line-height: 1.35;
+  font-weight: 700;
+  margin: 2.3rem 0 1rem;
+}
+.guide a {
+  text-decoration: underline;
+  text-decoration-color: #df9210;
+  text-underline-offset: 4px;
+  color: var(--color-navy);
+  font-weight: 600;
+}
+.guide ol {
+  list-style: decimal;
+  padding-left: 1.4rem;
+}
+.guide li {
+  margin: 0.65rem 0;
+}
+.guide table {
+  width: 100%;
+  border-radius: 14px;
+  overflow: hidden;
+  font-size: clamp(0.8rem, 2.3vw, 1rem);
+  line-height: 1.45;
+}
+.guide th,
+.guide td {
+  text-align: left;
+  padding: clamp(0.4rem, 1.6vw, 1rem);
+}
+.guide th {
+  background: var(--color-navy);
+  color: white;
+}
+.guide tr {
+  background: var(--color-mist);
+}
+.guide tr:nth-child(even) {
+  background: #eef0f8;
+}
+.guide td:first-child {
+  font-weight: bold;
+  color: var(--color-navy);
+}
+.guide figure {
+  background: linear-gradient(115deg, #191d50, #394682);
+  color: white;
+  padding: clamp(1rem, 4vw, 2rem);
+  border-radius: 18px;
+  margin: 1.4rem 0;
+}
+.guide figcaption {
+  font-weight: 700;
+  margin-bottom: 1.3rem;
+}
+.guide figure div {
+  display: grid;
+  grid-template-columns: 3.6rem 1fr 4rem;
+  align-items: center;
+  gap: 0.65rem;
+  margin: 0.85rem 0;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+.guide figure i {
+  background: var(--color-accent-bright);
+  height: 1rem;
+  border-radius: 2px 12px 12px 2px;
+}
+.guide figure small {
+  display: block;
+  color: #e3e8ff;
+}
+.guide .milestones {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(146px, 100%), 1fr));
+  gap: 0.7rem;
+  margin: 1.75rem 0;
+}
+.guide .milestones div {
+  border-top: 4px solid #edac33;
+  background: #fff5e0;
+  padding: 1rem 0.75rem;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+.guide .milestones div:nth-child(even) {
+  border-color: #258687;
+  background: #e4f4ef;
+}
+.guide .milestones strong {
+  display: block;
+  color: #18234c;
+  font-size: 1.23rem;
+  margin-bottom: 0.5rem;
+  font-variant-numeric: tabular-nums;
+}
+.guide figure.costs div {
+  grid-template-columns: 4.9rem 1fr 4.6rem;
+  font-size: 0.8rem;
+}
+.guide figure.costs div:nth-of-type(2) i {
+  background: #75dccd;
+}
+@media (max-width: 500px) {
+  .guide .milestones {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .guide .milestones strong {
+    font-size: 1rem;
+  }
+  .guide .milestones div:last-child:nth-child(odd) {
+    grid-column: 1/-1;
+  }
+}
+.guide h3 {
+  font-size: 1.18rem;
+  font-weight: 700;
+  margin-top: 1.65rem;
+}
+.guide td,
+.guide th {
+  overflow-wrap: anywhere;
+}
+.guide figure.costs div:nth-of-type(n + 3) i {
+  background: #a9c9fb;
+}
+.guide .fee-list caption {
+  text-align: left;
+  font-size: 0.9rem;
+  padding-bottom: 0.8rem;
+}
+.guide .fee-list tbody th {
+  background: transparent;
+}
+.guide .fee-list td {
+  white-space: nowrap;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.guide .fee-list td span {
+  display: none;
+}
+.guide .fee-list td:last-child {
+  color: #10645c;
+  font-weight: 700;
+}
+@media (max-width: 760px) {
+  .guide .fee-list,
+  .guide .fee-list caption,
+  .guide .fee-list tbody,
+  .guide .fee-list tr,
+  .guide .fee-list tbody th {
+    display: block;
+  }
+  .guide .fee-list thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .guide .fee-list tr {
+    margin-bottom: 0.75rem;
+    padding: 0.9rem;
+    border-radius: 12px;
+  }
+  .guide .fee-list tbody th {
+    font-size: 1rem;
+    padding: 0 0 0.45rem;
+  }
+  .guide .fee-list td {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.24rem 0;
+    font-size: 0.86rem;
+  }
+  .guide .fee-list td span {
+    display: block;
+    white-space: normal;
+    text-align: left;
+  }
+}

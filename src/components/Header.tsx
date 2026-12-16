@@ -18,7 +18,7 @@ import { useLang } from "@/components/LanguageProvider";
 import LangToggle from "@/components/LangToggle";
 
 function isActive(pathname: string, item: NavItem): boolean {
-  if (pathname === item.href) return true;
+  if (pathname === item.href || pathname.startsWith(item.href + "/")) return true;
   if (item.children) return item.children.some((child) => isActive(pathname, child));
   return false;
 }
@@ -118,7 +118,7 @@ export default function Header() {
                     </Link>
 
                     {item.children && (
-                      <ul className="invisible absolute left-0 top-full z-40 min-w-[250px] translate-y-2 rounded-xl border border-black/5 bg-white p-2 opacity-0 shadow-xl transition-all duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
+                      <ul className="invisible absolute left-0 top-full z-40 min-w-[250px] translate-y-2 rounded-xl border border-black/5 bg-white p-2 opacity-0 shadow-xl transition-all duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
                         {item.children.map((child) => (
                           <li key={child.label} className="group/sub relative">
                             <Link
@@ -216,6 +216,7 @@ export default function Header() {
                     {item.children && (
                       <button
                         type="button"
+                        aria-expanded={expanded}
                         aria-label={`Toggle ${item.label}`}
                         onClick={() => setOpenIndex(expanded ? null : index)}
                         className="flex h-9 w-9 items-center justify-center text-navy"

@@ -149,13 +149,24 @@ h1,h2,h3{font-family:var(--serif);color:var(--navy);margin:.2rem 0 .5rem}
 .in-next{animation:slideNext .32s cubic-bezier(.2,.9,.3,1.2)}
 .reveal{animation:revealPop .45s cubic-bezier(.2,1.5,.4,1);margin-top:1rem;width:100%}
 /* list */
-.words{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:.5rem;margin-top:.8rem}
+.words{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:.5rem;margin-top:.8rem}
 .w{background:#fff;border:1px solid var(--line);border-radius:12px;padding:.55rem .8rem;cursor:pointer;transition:transform .12s;border-left:5px solid #e4e6ee}
 .w:hover{transform:translateY(-2px)}
 .w.s1{border-left-color:#ffc35a}.w.s2{border-left-color:var(--good)}
 .w .en{font-family:var(--serif);font-weight:600;font-size:1.12rem;color:var(--navy)}
 .w .zh{font-size:.92rem;color:#444}
 .w .st{float:right;font-size:.72rem;color:var(--mute)}
+.w{display:flex;align-items:flex-start;padding:.25rem;gap:.15rem}
+.w:has(input:checked){background:#fff7e4;border-color:var(--gold)}
+.w label{display:grid;place-items:center;cursor:pointer;width:40px;min-height:44px;flex:none}
+.w input{width:1.15rem;height:1.15rem;cursor:pointer;accent-color:var(--navy)}
+.w button{border:0;background:none;text-align:left;padding:.4rem .5rem .4rem 0;flex:1;min-width:0;overflow-wrap:anywhere}
+.w .en,.w .zh{display:block}
+.w .st{margin-left:.35rem}
+.selection{position:sticky;bottom:.6rem;z-index:10;padding:.7rem;background:#fff;box-shadow:0 5px 25px #1a1d4f26;border:1px solid var(--line);border-radius:14px;margin-top:.8rem;justify-content:center}
+.selection[hidden]{display:none}
+.selection button{min-height:38px}
+@media(max-width:700px){.selection{bottom:calc(68px + env(safe-area-inset-bottom));gap:.35rem;padding:.45rem}body #toast{bottom:calc(78px + env(safe-area-inset-bottom))}}
 /* match */
 .mgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem;margin:1rem auto 0;max-width:860px}
 .tile{perspective:800px;aspect-ratio:2/1;border:0;background:transparent;padding:0}
@@ -321,10 +332,25 @@ function totalLearned() { return Object.keys(S.words).length; }
 function totalMastered() { return Object.values(S.words).filter(x => x.b >= MASTER).length; }
 function dueList() { const t = dayNum(TODAY()); return W.filter(w => { const s = S.words[w.w]; return s && s.due <= t && s.b < 7; }).sort((a, b) => S.words[a.w].due - S.words[b.w].due); }
 function unlocked(n) { if (S.unlockAll || n <= 1 || n <= S.start) return true; return learnedIn(n - 1) >= Math.ceil(BYLV[n - 1].length * .4); }
+// A manual mark skips introduction, but the next review still tests recall.
+function setKnown(word, known) {
+  const old = S.words[word];
+  if (known && (!old || old.b < MASTER)) {
+    const today = dayNum(TODAY());
+    S.words[word] = {r: 0, x: 0, d: today, ...old, b: MASTER, due: today + 1, beforeKnown: old || null};
+    return true;
+  }
+  if (!known && old && 'beforeKnown' in old) {
+    if (old.beforeKnown) S.words[word] = old.beforeKnown;
+    else delete S.words[word];
+    return true;
+  }
+  return false;
+}
 function grade(w, ok) {
   const t = dayNum(TODAY()); let s = S.words[w.w];
   if (!s) { s = S.words[w.w] = {b: 1, due: t + 1, r: 0, x: 0, d: t}; day().learned++; }
-  else { day().reviewed++; if (ok) { s.b = Math.min(6, s.b + 1); } else { s.b = 1; } s.due = t + INTERVAL[s.b]; }
+  else { delete s.beforeKnown; day().reviewed++; if (ok) { s.b = Math.min(6, s.b + 1); } else { s.b = 1; } s.due = t + INTERVAL[s.b]; }
   ok ? s.r++ : s.x++; save();
 }
 
@@ -504,7 +530,7 @@ function checkBadges() {
 
 /* ===================== ROUTER ===================== */
 let VIEW = 'today', T = null, AUTO = null;
-function stopAll() { if (T) { clearInterval(T); T = null; } clearTimeout(AUTO); document.onkeydown = null; }
+function stopAll() { clearTimeout(wordSearch); selectedWords.clear(); if (T) { clearInterval(T); T = null; } clearTimeout(AUTO); document.onkeydown = null; }
 function go(v, arg) { stopAll(); VIEW = v; $$('.tab').forEach(t => t.classList.toggle('on', t.dataset.go === v)); window.scrollTo(0, 0); updateHUD(); ({today: vToday, levels: vLevels, cards: vCards, games: vGames, words: vWords, badges: vBadges, session: vSession})[v](arg); }
 document.addEventListener('click', e => { const t = e.target.closest('[data-go]'); if (t) { SFX.pop(); go(t.dataset.go); } });
 
@@ -896,9 +922,9 @@ function spellingBee() {
       <button class="btn gold big" id="hear" style="font-size:1.6rem">🔊 Hear the word</button>
       <div class="row" style="justify-content:center;margin-top:.4rem"><button class="btn sm" id="slow" style="color:var(--ink)">🐢 Slow</button><button class="btn sm" id="sent" style="color:var(--ink)" ${w.ex ? '' : 'disabled'}>💬 In a sentence</button></div>
       <div class="big-zh" style="font-size:clamp(1.1rem,3vw,1.6rem);margin-top:1rem">${esc(w.cn)}</div>
-      <div class="sub small">${w.w.replace(/-/g, '').length} letters · Level ${w.lv}</div>
+      <div class="sub small">${w.w.replace(/-/g, '').length} letters · Level ${w.lv}${w.w.includes('-') ? ' · Space or hyphen works' : ''}</div>
       <div class="lboxes" id="lb">${boxes(w, '', 0)}</div>
-      <div class="spell" style="margin-top:.8rem"><input id="ans" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="${w.w.length + 3}" placeholder="type what you hear"><button class="btn gold" id="chk">Check</button></div>
+      <div class="spell" style="margin-top:.8rem"><input id="ans" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="${w.w.length}" placeholder="type what you hear"><button class="btn gold" id="chk">Check</button></div>
       <div class="row" style="justify-content:center;margin-top:.6rem"><button class="btn sm" id="rev" style="color:var(--ink)">🔤 Reveal a letter (−points)</button></div>
       <div class="fb" id="fb"></div></div>`;
     const inp = $('#ans');
@@ -906,15 +932,34 @@ function spellingBee() {
     $('#hear').onclick = () => { say(.85); bounce($('#hear')); inp.focus(); };
     $('#slow').onclick = () => { say(.45); inp.focus(); };
     $('#sent').onclick = () => { speak(w.ex.replace(new RegExp(`\\b${w.exw.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i'), w.exw)); inp.focus(); };
-    $('#rev').onclick = () => { if (w._rv >= w.w.length - 1) return; w._rv++; SFX.soft(); const pre = w.w.slice(0, w._rv); if (!inp.value.toLowerCase().startsWith(pre)) inp.value = pre; upd(); inp.focus(); };
-    const upd = () => { $('#lb').innerHTML = boxes(w, inp.value.toLowerCase(), w._rv); };
+    const upd = () => {
+      // Each displayed dash has one input slot. Keep the caret stable during corrections.
+      const caret = inp.selectionStart;
+      const value = inp.value.slice(0, w.w.length).replace(/[\s‐‑–—]/g, (ch, i) => w.w[i] === '-' ? '-' : ch);
+      if (value !== inp.value) {
+        inp.value = value;
+        inp.setSelectionRange(caret, caret);
+      }
+      $('#lb').innerHTML = boxes(w, value.toLowerCase(), w._rv);
+    };
+    $('#rev').onclick = () => {
+      let next = w._rv;
+      while (w.w[next] === '-') next++;
+      if (next >= w.w.length - 1) return;
+      w._rv = next + 1;
+      SFX.soft();
+      const pre = w.w.slice(0, w._rv);
+      if (!inp.value.toLowerCase().startsWith(pre)) inp.value = pre;
+      upd(); inp.focus();
+    };
     inp.oninput = upd;
     const check = () => {
+      upd();
       const v = inp.value.trim().toLowerCase(); if (!v) { shake(inp); return; }
       const ok = v === w.w; inp.disabled = true; $('#chk').disabled = true; $('#rev').disabled = true;
       $('#lb').innerHTML = boxes(w, v, 0, true);
       if (ok) {
-        const pts = Math.max(1, w.w.length - w._rv * 2); B.score += pts; B.right++; B.streak++; B.best = Math.max(B.best, B.streak);
+        const pts = Math.max(1, w.w.length - w.w.slice(0, w._rv).replace(/-/g, '').length * 2); B.score += pts; B.right++; B.streak++; B.best = Math.max(B.best, B.streak);
         $('#fb').className = 'fb good'; $('#fb').textContent = `Perfect spelling! +${pts}`; good($('#lb'), 6 + Math.min(10, w.w.length)); say(.85);
         if (B.streak % 5 === 0 && B.lives < 3) { B.lives++; setTimeout(() => { bigToast('❤️ Bonus life!', 'gold'); SFX.level(); }, 700); }
         AUTO = setTimeout(() => { k++; show(); }, 1300);
@@ -943,25 +988,64 @@ function spellingBee() {
 }
 
 /* ===================== WORD LIST ===================== */
+let wordSearch;
+const selectedWords = new Set();
 let WL = {lv: 1, q: '', st: 'all', page: 0};
 function vWords() {
+  clearTimeout(wordSearch);
   WL.lv = WL.lv || S.active;
   const q = WL.q.trim().toLowerCase();
   let list = (WL.lv === 'all' ? W : BYLV[WL.lv]).filter(w => (!q || w.w.includes(q) || w.cn.includes(q)));
-  list = list.filter(w => { const s = S.words[w.w]; return WL.st === 'all' || (WL.st === 'new' && !s) || (WL.st === 'learning' && s && s.b < MASTER) || (WL.st === 'mastered' && s && s.b >= MASTER); });
+  list = list.filter(w => { const s = S.words[w.w]; return WL.st === 'all' || (WL.st === 'new' && !s) || (WL.st === 'learning' && s && s.b < MASTER) || (WL.st === 'known' && s && 'beforeKnown' in s) || (WL.st === 'mastered' && s && s.b >= MASTER); });
   const per = 90, pages = Math.max(1, Math.ceil(list.length / per)); WL.page = Math.min(WL.page, pages - 1);
   $('#view').innerHTML = `<h1>📚 Word list</h1>
     <div class="row">${[['all', 'All levels'], ...LEVELS.map(l => [l.n, 'Level ' + l.n])].map(([k, l]) => `<button class="chip ${WL.lv == k ? 'on' : ''}" data-wl="${k}">${l}</button>`).join('')}</div>
     <div class="row" style="margin-top:.5rem"><input type="search" id="wq" placeholder="Search word or 中文…" value="${esc(WL.q)}" style="padding:.45rem .7rem;border:1px solid var(--line);border-radius:10px;min-width:220px">
-      ${[['all', 'All'], ['new', 'New'], ['learning', 'Learning'], ['mastered', 'Mastered']].map(([k, l]) => `<button class="chip ${WL.st === k ? 'on' : ''}" data-st="${k}">${l}</button>`).join('')}
+      ${[['all', 'All'], ['new', 'New'], ['learning', 'Learning'], ['mastered', 'Mastered'], ['known', 'Marked known']].map(([k, l]) => `<button class="chip ${WL.st === k ? 'on' : ''}" data-st="${k}">${l}</button>`).join('')}
       <span class="spacer"></span><span class="muted small">${list.length} words · page ${WL.page + 1}/${pages}</span><button class="btn sm" id="pp" ${WL.page ? '' : 'disabled'}>‹</button><button class="btn sm" id="np" ${WL.page < pages - 1 ? '' : 'disabled'}>›</button></div>
-    <p class="muted small">Tap a word to hear it. Left border: grey = new · yellow = learning · green = mastered.</p>
-    <div class="words">${list.slice(WL.page * per, WL.page * per + per).map(w => { const s = S.words[w.w]; return `<div class="w ${s ? (s.b >= MASTER ? 's2' : 's1') : ''}" data-say="${esc(w.w)}"><span class="st">${s ? (s.b >= MASTER ? '💎 mastered' : 'box ' + s.b) : 'L' + w.lv}</span><div class="en">${esc(w.w)} <span class="small muted">${w.ph ? '/' + esc(w.ph) + '/' : ''}</span></div><div class="zh">${esc(w.cn)}</div></div>`; }).join('')}</div>`;
+    <p class="muted small">Tap a word to hear it. Tick words you already know to skip new lessons and keep them in tests. Undo under “Marked known” before the first review.</p>
+    <div class="words">${list.slice(WL.page * per, WL.page * per + per).map(w => {
+      const s = ws(w), mastered = s && s.b >= MASTER, manual = s && 'beforeKnown' in s;
+      return `<div class="w ${s ? (mastered ? 's2' : 's1') : ''}">
+        <label><input type="checkbox" data-select="${w.i}" aria-label="Select ${esc(w.w)}" ${selectedWords.has(w.w) ? 'checked' : ''} ${mastered && !manual ? 'disabled' : ''}></label>
+        <button type="button" data-say="${esc(w.w)}"><span class="st">${manual ? '✓ known' : mastered ? '💎 mastered' : s ? 'box ' + s.b : 'L' + w.lv}</span>
+        <span class="en">${esc(w.w)} <span class="small muted">${w.ph ? '/' + esc(w.ph) + '/' : ''}</span></span><span class="zh">${esc(w.cn)}</span></button>
+      </div>`;
+    }).join('')}</div>
+    <div class="row selection" hidden>
+      <strong class="small" id="countSelected" aria-live="polite"></strong>
+      <button class="btn sm primary" id="markKnown">Mark as known</button>
+      <button class="btn sm" id="undoKnown">Undo known</button>
+      <button class="btn sm" id="clearSelected">Clear</button>
+    </div>`;
+  const boxes = $$('[data-select]');
+  function updateSelection() {
+    const marked = [...selectedWords].filter(word => S.words[word] && 'beforeKnown' in S.words[word]).length;
+    $('.selection').hidden = !selectedWords.size;
+    $('#countSelected').textContent = selectedWords.size + ' selected';
+    $('#markKnown').hidden = selectedWords.size === marked;
+    $('#undoKnown').hidden = !marked;
+  }
+  boxes.forEach(box => box.onchange = () => {
+    const word = W[box.dataset.select].w;
+    if (box.checked) selectedWords.add(word); else selectedWords.delete(word);
+    updateSelection();
+  });
+  function applyKnown(known) {
+    const changed = [...selectedWords].filter(word => setKnown(word, known)).length;
+    selectedWords.clear();
+    save(); vWords();
+    toast(known ? changed + ' marked known. Review tomorrow.' : 'Restored ' + changed + ' to previous progress.');
+  }
+  $('#markKnown').onclick = () => applyKnown(true);
+  $('#undoKnown').onclick = () => applyKnown(false);
+  $('#clearSelected').onclick = () => { selectedWords.clear(); boxes.forEach(box => box.checked = false); updateSelection(); };
+  updateSelection();
   $$('[data-wl]').forEach(b => b.onclick = () => { WL.lv = b.dataset.wl === 'all' ? 'all' : +b.dataset.wl; WL.page = 0; SFX.pop(); vWords(); });
   $$('[data-st]').forEach(b => b.onclick = () => { WL.st = b.dataset.st; WL.page = 0; SFX.pop(); vWords(); });
   $$('[data-say]').forEach(b => b.onclick = () => { speak(b.dataset.say); bounce(b); });
   $('#pp').onclick = () => { WL.page--; vWords(); }; $('#np').onclick = () => { WL.page++; vWords(); };
-  let h; $('#wq').oninput = e => { clearTimeout(h); h = setTimeout(() => { WL.q = e.target.value; WL.page = 0; vWords(); const i = $('#wq'); i.focus(); i.setSelectionRange(i.value.length, i.value.length); }, 250); };
+  $('#wq').oninput = e => { clearTimeout(wordSearch); wordSearch = setTimeout(() => { WL.q = e.target.value; WL.page = 0; vWords(); const i = $('#wq'); i.focus(); i.setSelectionRange(i.value.length, i.value.length); }, 250); };
 }
 
 /* ===================== BADGES PAGE ===================== */

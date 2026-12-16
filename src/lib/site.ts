@@ -36,9 +36,16 @@ export type NavItem = {
 };
 
 export const nav: NavItem[] = [
-  { label: "About Us", labelZh: "关于我们", href: "/about-us" },
-  { label: "Testimonial", labelZh: "学员评价", href: "/testimonial" },
-  { label: "Meet Our Team", labelZh: "师资团队", href: "/meet-our-team" },
+  { label: "Home", labelZh: "首页", href: "/" },
+  {
+    label: "About Us",
+    labelZh: "关于我们",
+    href: "/about-us",
+    children: [
+      { label: "Testimonial", labelZh: "学员评价", href: "/testimonial" },
+      { label: "Meet Our Team", labelZh: "师资团队", href: "/meet-our-team" },
+    ],
+  },
   {
     label: "Services",
     labelZh: "服务项目",
@@ -63,6 +70,7 @@ export const nav: NavItem[] = [
     labelZh: "学习资源",
     href: "/resources",
     children: [
+      { label: "IELTS Vocab Quest", labelZh: "雅思词汇闯关", href: "/resources/ielts-vocab" },
       { label: "University Test", labelZh: "升学测评", href: "/university-test" },
       { label: "Competitions", labelZh: "竞赛", href: "/competitions" },
       {
@@ -78,11 +86,12 @@ export const nav: NavItem[] = [
         ],
       },
       {
-        label: "Singapore International School",
-        labelZh: "新加坡国际学校",
+        label: "International School Picker",
+        labelZh: "新加坡国际学校筛选器",
         href: "/singapore-international-school",
       },
     ],
   },
+  { label: "Articles", labelZh: "文章与指南", href: "/articles" },
   { label: "Contact", labelZh: "联系我们", href: "/contact" },
 ];
