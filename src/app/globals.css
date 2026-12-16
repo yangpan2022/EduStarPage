@@ -9,7 +9,7 @@
   --color-mist: #f9fafc;
   --color-ink: #2a2b66;
 
-  --font-sans: var(--font-montserrat), "Segoe UI", system-ui, sans-serif;
+  --font-sans: "Montserrat Variable", "Segoe UI", system-ui, sans-serif;
   --font-serif: Georgia, "Times New Roman", serif;
 
   --radius-card: 16px;

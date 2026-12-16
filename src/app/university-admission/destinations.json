@@ -1,0 +1,362 @@
+[
+  {
+    "code": "SG",
+    "en": "Singapore",
+    "zh": "新加坡",
+    "x": 784,
+    "y": 282,
+    "lx": 725,
+    "ly": 313,
+    "schools": [
+      {
+        "rank": "10",
+        "name": "National University of Singapore (NUS)"
+      },
+      {
+        "rank": "12",
+        "name": "Nanyang Technological University, Singapore (NTU Singapore)"
+      }
+    ]
+  },
+  {
+    "code": "HK",
+    "en": "Hong Kong",
+    "zh": "香港",
+    "x": 805,
+    "y": 216,
+    "lx": 728,
+    "ly": 204,
+    "schools": [
+      {
+        "rank": "11",
+        "name": "The University of Hong Kong"
+      },
+      {
+        "rank": "18",
+        "name": "The Chinese University of Hong Kong (CUHK)"
+      },
+      {
+        "rank": "33",
+        "name": "The Hong Kong University of Science and Technology"
+      },
+      {
+        "rank": "50",
+        "name": "The Hong Kong Polytechnic University"
+      },
+      {
+        "rank": "=52",
+        "name": "City University of Hong Kong (CityUHK)"
+      }
+    ]
+  },
+  {
+    "code": "UK",
+    "en": "United Kingdom",
+    "zh": "英国",
+    "x": 496,
+    "y": 122,
+    "lx": 431,
+    "ly": 91,
+    "schools": [
+      {
+        "rank": "=2",
+        "name": "Imperial College London"
+      },
+      {
+        "rank": "4",
+        "name": "University of Oxford"
+      },
+      {
+        "rank": "6",
+        "name": "University of Cambridge"
+      },
+      {
+        "rank": "=8",
+        "name": "UCL"
+      },
+      {
+        "rank": "35",
+        "name": "The University of Edinburgh"
+      },
+      {
+        "rank": "37",
+        "name": "King's College London"
+      },
+      {
+        "rank": "=40",
+        "name": "The University of Manchester"
+      },
+      {
+        "rank": "57",
+        "name": "University of Bristol"
+      },
+      {
+        "rank": "62",
+        "name": "The London School of Economics and Political Science (LSE)"
+      },
+      {
+        "rank": "=68",
+        "name": "University of Warwick"
+      },
+      {
+        "rank": "=68",
+        "name": "University of Birmingham"
+      },
+      {
+        "rank": "=77",
+        "name": "University of Leeds"
+      },
+      {
+        "rank": "80",
+        "name": "University of Glasgow"
+      },
+      {
+        "rank": "=82",
+        "name": "The University of Sheffield"
+      },
+      {
+        "rank": "85",
+        "name": "Durham University"
+      },
+      {
+        "rank": "=97",
+        "name": "University of Nottingham"
+      }
+    ]
+  },
+  {
+    "code": "US",
+    "en": "United States",
+    "zh": "美国",
+    "x": 251,
+    "y": 166,
+    "lx": 180,
+    "ly": 206,
+    "schools": [
+      {
+        "rank": "1",
+        "name": "Massachusetts Institute of Technology (MIT)"
+      },
+      {
+        "rank": "=2",
+        "name": "Stanford University"
+      },
+      {
+        "rank": "5",
+        "name": "Harvard University"
+      },
+      {
+        "rank": "7",
+        "name": "California Institute of Technology (Caltech)"
+      },
+      {
+        "rank": "15",
+        "name": "University of Pennsylvania"
+      },
+      {
+        "rank": "=16",
+        "name": "Cornell University"
+      },
+      {
+        "rank": "=16",
+        "name": "Yale University"
+      },
+      {
+        "rank": "=20",
+        "name": "Johns Hopkins University"
+      },
+      {
+        "rank": "=20",
+        "name": "University of California, Berkeley (UCB)"
+      },
+      {
+        "rank": "24",
+        "name": "University of Chicago"
+      },
+      {
+        "rank": "27",
+        "name": "Princeton University"
+      },
+      {
+        "rank": "=43",
+        "name": "Columbia University"
+      },
+      {
+        "rank": "=45",
+        "name": "Northwestern University"
+      },
+      {
+        "rank": "49",
+        "name": "University of California, Los Angeles (UCLA)"
+      },
+      {
+        "rank": "51",
+        "name": "University of Michigan-Ann Arbor"
+      },
+      {
+        "rank": "55",
+        "name": "Carnegie Mellon University"
+      },
+      {
+        "rank": "58",
+        "name": "New York University (NYU)"
+      },
+      {
+        "rank": "66",
+        "name": "Brown University"
+      },
+      {
+        "rank": "70",
+        "name": "Duke University"
+      },
+      {
+        "rank": "72",
+        "name": "University of Texas at Austin"
+      },
+      {
+        "rank": "74",
+        "name": "University of Illinois Urbana-Champaign"
+      },
+      {
+        "rank": "81",
+        "name": "University of California, San Diego (UCSD)"
+      },
+      {
+        "rank": "=92",
+        "name": "Pennsylvania State University"
+      },
+      {
+        "rank": "=92",
+        "name": "University of Washington"
+      },
+      {
+        "rank": "94",
+        "name": "Boston University"
+      },
+      {
+        "rank": "=100",
+        "name": "Purdue University"
+      }
+    ]
+  },
+  {
+    "code": "CA",
+    "en": "Canada",
+    "zh": "加拿大",
+    "x": 253,
+    "y": 107,
+    "lx": 201,
+    "ly": 64,
+    "schools": [
+      {
+        "rank": "30",
+        "name": "McGill University"
+      },
+      {
+        "rank": "32",
+        "name": "University of Toronto"
+      },
+      {
+        "rank": "=45",
+        "name": "University of British Columbia"
+      },
+      {
+        "rank": "96",
+        "name": "University of Alberta"
+      }
+    ]
+  },
+  {
+    "code": "AU",
+    "en": "Australia",
+    "zh": "澳大利亚",
+    "x": 857,
+    "y": 369,
+    "lx": 808,
+    "ly": 415,
+    "schools": [
+      {
+        "rank": "19",
+        "name": "The University of New South Wales (UNSW Sydney)"
+      },
+      {
+        "rank": "=22",
+        "name": "The University of Melbourne"
+      },
+      {
+        "rank": "28",
+        "name": "The University of Sydney"
+      },
+      {
+        "rank": "29",
+        "name": "Australian National University (ANU)"
+      },
+      {
+        "rank": "31",
+        "name": "Monash University"
+      },
+      {
+        "rank": "=40",
+        "name": "The University of Queensland"
+      },
+      {
+        "rank": "=77",
+        "name": "The University of Western Australia"
+      },
+      {
+        "rank": "79",
+        "name": "Adelaide University"
+      },
+      {
+        "rank": "=87",
+        "name": "The University of Technology Sydney (UTS)"
+      }
+    ]
+  },
+  {
+    "code": "NL",
+    "en": "Netherlands",
+    "zh": "荷兰",
+    "x": 513,
+    "y": 121,
+    "lx": 572,
+    "ly": 114,
+    "schools": [
+      {
+        "rank": "48",
+        "name": "Delft University of Technology"
+      },
+      {
+        "rank": "60",
+        "name": "University of Amsterdam"
+      }
+    ]
+  },
+  {
+    "code": "JP",
+    "en": "Japan",
+    "zh": "日本",
+    "x": 854,
+    "y": 172,
+    "lx": 912,
+    "ly": 141,
+    "schools": [
+      {
+        "rank": "39",
+        "name": "The University of Tokyo"
+      },
+      {
+        "rank": "64",
+        "name": "Kyoto University"
+      },
+      {
+        "rank": "95",
+        "name": "The University of Osaka"
+      },
+      {
+        "rank": "=97",
+        "name": "Institute of Science Tokyo"
+      }
+    ]
+  }
+]

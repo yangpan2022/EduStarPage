@@ -1,195 +1,123 @@
-import type { Metadata } from "next";
-import Reveal from "@/components/Reveal";
+import OfferGallery from "./OfferGallery";
+import Hero from "./Hero";
+import Questionnaire from "./Questionnaire";
+import Link from "next/link";
 import { T } from "@/components/T";
-import {
-  CtaSection,
-  PageBanner,
-  SectionHeading,
-  ServiceCard,
-  StatBanner,
-  TestimonialCard,
-} from "@/components/sections";
-import {
-  FaChartLine,
-  FaComments,
-  FaFileAlt,
-  FaGlobeAsia,
-  FaGraduationCap,
-  FaUniversity,
-} from "react-icons/fa";
+import Booking from "./Booking";
+import WorldMap from "./WorldMap";
+import styles from "./admissions.module.css";
 
-export const metadata: Metadata = {
-  title: "University Admission",
+export const metadata = {
+  title: "University Admissions Consulting in Singapore",
   description:
-    "End-to-end university admissions consulting — strategy, personal statements, interview prep, and scholarship support.",
+    "Plan subject choices, explore university majors in Grades 9–10 and prepare applications with EduStar. Compare QS top 100 universities across eight destinations.",
 };
 
-const services = [
-  {
-    icon: <FaUniversity aria-hidden />,
-    titleEn: "University Strategy & Shortlisting",
-    titleZh: "大学策略与选校",
-    descriptionEn:
-      "We help students identify the right-fit universities based on academic profile, interests, career goals, and location preferences — both in Singapore and globally.",
-    descriptionZh:
-      "我们根据学生的学术背景、兴趣、职业目标与地域偏好，帮助其筛选出最匹配的大学 —— 覆盖新加坡与全球。",
-  },
-  {
-    icon: <FaFileAlt aria-hidden />,
-    titleEn: "Personal Statement & Essays",
-    titleZh: "个人陈述与文书",
-    descriptionEn:
-      "Expert guidance in crafting compelling, authentic personal statements and supplemental essays that reflect your unique voice and strengths.",
-    descriptionZh:
-      "专业指导撰写有说服力、真实的个人陈述与补充文书，展现你独特的声音与优势。",
-  },
-  {
-    icon: <FaComments aria-hidden />,
-    titleEn: "Interview Preparation",
-    titleZh: "面试准备",
-    descriptionEn:
-      "Mock interviews with real-time feedback for top universities, including Oxbridge, Ivy League, NUS, NTU, and more — tailored to your chosen course.",
-    descriptionZh:
-      "针对牛津剑桥、常春藤、NUS、NTU 等顶尖大学的模拟面试与即时反馈，并根据你的目标专业量身定制。",
-  },
-  {
-    icon: <FaGraduationCap aria-hidden />,
-    titleEn: "Application Timeline Management",
-    titleZh: "申请时间线管理",
-    descriptionEn:
-      "Structured roadmap with deadlines, document checklists, and milestone tracking to ensure a seamless and stress-free application process.",
-    descriptionZh:
-      "提供包含截止日期、材料清单与节点跟踪的结构化路线图，确保申请过程顺畅、无压力。",
-  },
-  {
-    icon: <FaGlobeAsia aria-hidden />,
-    titleEn: "Overseas & Scholarship Support",
-    titleZh: "海外与奖学金支持",
-    descriptionEn:
-      "Comprehensive guidance for international applications, including visa advice, scholarship applications, and country-specific requirements.",
-    descriptionZh:
-      "为国际申请提供全面指导，包括签证建议、奖学金申请与各国具体要求。",
-  },
-  {
-    icon: <FaChartLine aria-hidden />,
-    titleEn: "Academic Profile Enhancement",
-    titleZh: "学术背景提升",
-    descriptionEn:
-      "Recommendations for ECAs, projects, and courses to strengthen your profile before and during the application cycle.",
-    descriptionZh: "就课外活动、项目与课程提供建议，在申请前后强化你的个人背景。",
-  },
-];
-
-const successStories = [
-  {
-    name: "Jasmine T.",
-    metaEn: "HCI | Offer: NTU",
-    metaZh: "HCI | 录取：NTU",
-    quoteEn:
-      "Edu Star helped me craft a personal statement that truly reflected my passion for biomedical engineering. I was accepted to NTU with a scholarship!",
-    quoteZh: "Edu Star 帮我写出了一篇真正体现我热忱的个人陈述。我拿到了 NTU 的录取和奖学金！",
-  },
-  {
-    name: "Ryan L.",
-    metaEn: "RI | Offer: SMU",
-    metaZh: "RI | 录取：SMU",
-    quoteEn:
-      "Their interview prep was intense but incredibly effective. I walked into my SMU interview feeling confident — and got the offer!",
-    quoteZh: "他们的面试辅导强度很高但非常有效。我自信地走进 SMU 面试，并拿到了录取！",
-  },
-  {
-    name: "Mei Ling C.",
-    metaEn: "ASRJC | Offer: NUS Yong Loo Lin School of Medicine",
-    metaZh: "ASRJC | 录取：NUS 杨潞龄医学院",
-    quoteEn:
-      "I was unsure about my university choices, but my consultant helped me shortlist 8 perfect-fit schools. Got into 6, including NUS Medicine!",
-    quoteZh:
-      "我原本对选校十分迷茫，顾问帮我筛选出 8 所高度匹配的学校。我拿到了 6 所录取，包括 NUS 医学！",
-  },
+const stages = [
+  [
+    "Subject choices & academic profile",
+    "选科与学术规划",
+    "We review your subjects, grades and activities alongside course prerequisites. Together we identify gaps and choose projects that let you test your interests.",
+    "对照大学课程要求，梳理科目、成绩和活动经历，找出需要补足的部分，并通过实践项目探索兴趣。",
+  ],
+  [
+    "University shortlist & deadlines",
+    "选校与时间规划",
+    "Compare programmes by course content, entry requirements, budget and scholarships. We organise application dates and supporting documents into one plan.",
+    "根据课程内容、入学要求、预算和奖学金机会筛选大学，整理申请时间和材料清单。",
+  ],
+  [
+    "Personal statements & essays",
+    "个人陈述与文书",
+    "Choose experiences that show how you think. We give feedback on structure, evidence and clarity while you write in your own voice.",
+    "从个人经历中挑选能体现思考过程的事例。我们就结构、细节和表达提出建议，保留学生本人的写作风格。",
+  ],
+  [
+    "Interviews & offer decisions",
+    "面试与录取选择",
+    "Practise course-specific questions in a mock interview, then review your answers with an adviser. When offers arrive, compare their conditions and response deadlines.",
+    "通过专业模拟面试练习回答，与顾问一起复盘。收到录取后，逐一比较录取条件及回复期限。",
+  ],
 ];
 
 export default function UniversityAdmissionPage() {
   return (
-    <div>
-      <PageBanner
-        kicker={<T en="Admissions Consulting" zh="申请咨询" />}
-        title={<T en="Our Consulting Services" zh="我们的咨询服务" />}
-        intro={
-          <T
-            en="From profile building to interview success — end-to-end guidance for Singapore and overseas university applications."
-            zh="从背景提升到面试成功 —— 为新加坡及海外大学申请提供全程指导。"
-          />
-        }
-      />
-
-      <section className="section-pad">
-        <div className="container-x">
-          <div className="grid gap-7 md:grid-cols-2 lg:grid-cols-3">
-            {services.map((service, index) => (
-              <Reveal key={service.titleEn} delay={(index % 3) * 90}>
-                <ServiceCard
-                  icon={service.icon}
-                  title={<T en={service.titleEn} zh={service.titleZh} />}
-                  description={<T en={service.descriptionEn} zh={service.descriptionZh} />}
-                />
-              </Reveal>
+    <div className={styles.page}>
+      <Hero />
+      <section className={styles.cream}>
+        <div className={"container-x " + styles.split}>
+          <div>
+            <p className={styles.label}>
+              <T
+                en="Grades 9–10  /  Early guidance"
+                zh="九至十年级  /  早期规划"
+              />
+            </p>
+            <h2>
+              <T en="Which major might suit me?" zh="什么专业适合我？" />
+            </h2>
+            <p className={styles.copy}>
+              <T
+                en="For students in Grades 9–10, we usually begin with a two-hour, in-depth discussion with our university counsellor. Students complete EduStar’s bilingual Major Exploration Questionnaire and talk through their interests, strengths and priorities to identify three fields worth exploring."
+                zh="九至十年级学生的首次会面通常是与升学顾问进行两小时的深入交流。学生会填写 EduStar 中英双语大学专业探索问卷，并与顾问一起梳理兴趣、优势与个人目标，选出三个值得深入探索的专业方向。"
+              />
+            </p>
+            <Link
+              className={styles.link}
+              href="/university-admission/major-exploration/"
+            >
+              <T en="Preview the questionnaire →" zh="预览问卷与探索流程 →" />
+            </Link>
+          </div>
+          <Link
+            href="/university-admission/major-exploration/"
+            className={styles.paper}
+          >
+            <Questionnaire />
+          </Link>
+        </div>
+      </section>
+      <WorldMap />
+      <OfferGallery />
+      <section className={styles.cream}>
+        <div className={"container-x " + styles.split}>
+          <div>
+            <p className={styles.label}>
+              <T en="Advisory services" zh="咨询服务" />
+            </p>
+            <h2>
+              <T en="Your application plan" zh="你的升学计划" />
+            </h2>
+          </div>
+          <div>
+            {stages.map(([en, zh, body, cn], i) => (
+              <details key={en} open={i === 0} className={styles.row}>
+                <summary>
+                  <small>0{i + 1}</small>
+                  <T en={en} zh={zh} />
+                </summary>
+                <p className="pb-6 text-slate-600">
+                  <T en={body} zh={cn} />
+                </p>
+              </details>
             ))}
           </div>
         </div>
       </section>
-
-      <StatBanner
-        title={<T en="Proven Results" zh="卓著成果" />}
-        stats={[
-          {
-            value: "94%",
-            label: <T en="Accepted to Top-Tier Universities" zh="进入顶尖大学" />,
-          },
-          {
-            value: "50+",
-            label: <T en="Students into NUS/NTU/SMU" zh="学生进入 NUS/NTU/SMU" />,
-          },
-          {
-            value: "35+",
-            label: <T en="Into Global Top 50 Universities" zh="进入全球前 50 大学" />,
-          },
-          {
-            value: "100%",
-            label: <T en="On-Time Application Submission" zh="按时提交申请" />,
-          },
-        ]}
-      />
-
-      <section className="section-pad bg-mist">
+      <section className={styles.end}>
         <div className="container-x">
-          <Reveal>
-            <SectionHeading title={<T en="Student Success Stories" zh="学员成功故事" />} />
-          </Reveal>
-          <div className="mt-14 grid gap-7 md:grid-cols-3">
-            {successStories.map((story, index) => (
-              <Reveal key={story.name} delay={index * 90}>
-                <TestimonialCard
-                  quote={<T en={story.quoteEn} zh={story.quoteZh} />}
-                  name={story.name}
-                  meta={<T en={story.metaEn} zh={story.metaZh} />}
-                />
-              </Reveal>
-            ))}
-          </div>
+          <h2>
+            <T en="Talk through your next decision" zh="和顾问一起规划下一步" />
+          </h2>
+          <p className="mt-5 mb-8 text-white/85">
+            <T
+              en="Bring your current subjects, any courses you’re considering and the questions you want to resolve."
+              zh="带上目前所学科目、感兴趣的专业和想解决的问题，与升学顾问一起讨论。"
+            />
+          </p>
+          <Booking />
         </div>
       </section>
-
-      <CtaSection
-        title={<T en="Start Your University Journey Today" zh="今天开启你的大学之旅" />}
-        description={
-          <T
-            en="Whether you’re aiming for NUS, NTU, Ivy League, Oxbridge, or top global universities — our MOE-registered team is here to guide you every step of the way."
-            zh="无论你的目标是 NUS、NTU、常春藤、牛津剑桥，还是全球顶尖大学 —— 我们 MOE 注册团队都会一路为你引路。"
-          />
-        }
-        buttonLabel={<T en="Book a Free Consultation" zh="预约免费咨询" />}
-        buttonHref="https://wa.me/6588582378"
-      />
     </div>
   );
 }

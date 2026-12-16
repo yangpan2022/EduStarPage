@@ -3,12 +3,12 @@ import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import { T } from "@/components/T";
 import { PageBanner } from "@/components/sections";
-import { FaBook, FaCalendarAlt, FaSpellCheck, FaChevronRight, FaClipboardCheck, FaTrophy } from "react-icons/fa";
+import { FaSchool, FaBook, FaCalendarAlt, FaSpellCheck, FaChevronRight, FaClipboardCheck, FaTrophy } from "react-icons/fa";
 
 export const metadata: Metadata = {
   title: "Resources",
   description:
-    "University fit test, question banks, competitions, and academic calendar — tools to support every student’s journey.",
+    "International school picker, university fit test, IELTS vocabulary, question banks and competitions — tools to support every student’s journey.",
 };
 
 const resources = [
@@ -20,6 +20,15 @@ const resources = [
     descriptionZh: "回答五个快速问题，看看哪些留学目的地与你的学术背景匹配。",
     href: "/university-test",
     Icon: FaClipboardCheck,
+    available: true,
+  },
+  {
+    titleEn: "International School Picker",
+    titleZh: "新加坡国际学校筛选器",
+    descriptionEn: "Filter 13 Singapore schools by curriculum, stage and budget. Compare your shortlist side by side.",
+    descriptionZh: "根据课程、学段和预算筛选 13 所新加坡国际学校，并排比较心仪学校。",
+    href: "/singapore-international-school",
+    Icon: FaSchool,
     available: true,
   },
   {

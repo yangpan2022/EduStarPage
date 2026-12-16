@@ -9,6 +9,8 @@ import {
   type ReactNode,
 } from "react";
 
+import { usePathname, useRouter } from "next/navigation";
+
 export type Lang = "en" | "zh";
 
 const STORAGE_KEY = "lang";
@@ -53,13 +55,22 @@ export function useLang() {
 }
 
 export default function LanguageProvider({ children }: { children: ReactNode }) {
-  const lang = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
+  const path = usePathname().replace(/\/$/, "");
+  const router = useRouter();
+  const article = path.startsWith("/articles/");
+  const saved = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
+
+  const lang = article ? (path.endsWith("-zh") ? "zh" : "en") : saved;
 
   useEffect(() => {
+    document.documentElement.lang = lang === "zh" ? "zh-Hans" : "en";
     document.documentElement.setAttribute("data-lang", lang);
   }, [lang]);
 
   const setLang = useCallback((next: Lang) => {
+    if (article && next !== lang) {
+      router.push(path.replace(/-zh$/, "") + (next === "zh" ? "-zh/" : "/"));
+    }
     try {
       localStorage.setItem(STORAGE_KEY, next);
     } catch {
@@ -67,7 +78,7 @@ export default function LanguageProvider({ children }: { children: ReactNode }) 
     }
     document.documentElement.setAttribute("data-lang", next);
     window.dispatchEvent(new Event(CHANGE_EVENT));
-  }, []);
+  }, [article, lang, path, router]);
 
   const t = useCallback(<V,>(en: V, zh: V): V => (lang === "zh" ? zh : en), [lang]);
 

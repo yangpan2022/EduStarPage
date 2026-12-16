@@ -1,0 +1,145 @@
+// EduStar's July 2026 comparison. Ranges in SGD, with HCIS using the 2027 schedule.
+export type FeeRange = [number, number];
+export type School = {
+  name: string;
+  site: string;
+  pathway: string;
+  location: string;
+  founded: number;
+  primary: FeeRange | null;
+  secondary: FeeRange;
+  total: FeeRange;
+};
+export const schools: School[] = [
+  {
+    name: "UWCSEA (Dover & East)",
+    site: "uwcsea.edu.sg",
+    pathway: "IB pathway",
+    location: "Dover / Tampines",
+    founded: 1971,
+    primary: [39069, 40743],
+    secondary: [46866, 49926],
+    total: [54225, 65082],
+  },
+  {
+    name: "Singapore American School (SAS)",
+    site: "sas.edu.sg",
+    pathway: "American / AP",
+    location: "Woodlands",
+    founded: 1956,
+    primary: [32510, 37640],
+    secondary: [41560, 43780],
+    total: [52700, 65210],
+  },
+  {
+    name: "Tanglin Trust School (TTS)",
+    site: "tts.edu.sg",
+    pathway: "British + IB",
+    location: "Portsdown Rd",
+    founded: 1925,
+    primary: [36300, 47490],
+    secondary: [53535, 58080],
+    total: [46300, 68080],
+  },
+  {
+    name: "Dulwich College (Singapore)",
+    site: "singapore.dulwich.org",
+    pathway: "British + IB",
+    location: "Bukit Batok West",
+    founded: 2014,
+    primary: [21080, 46760],
+    secondary: [53850, 59220],
+    total: [31080, 69220],
+  },
+  {
+    name: "Stamford American (SAIS)",
+    site: "sais.edu.sg",
+    pathway: "Multi-Diploma",
+    location: "Woodleigh",
+    founded: 2009,
+    primary: [20420, 49040],
+    secondary: [53210, 56110],
+    total: [28570, 69520],
+  },
+  {
+    name: "Canadian International (CIS)",
+    site: "cis.edu.sg",
+    pathway: "IB pathway",
+    location: "Lakeside, Jurong West",
+    founded: 1990,
+    primary: [20780, 45520],
+    secondary: [51240, 53500],
+    total: [31580, 64300],
+  },
+  {
+    name: "Australian International (AIS)",
+    site: "ais.com.sg",
+    pathway: "Australian + IB",
+    location: "Lorong Chuan",
+    founded: 1993,
+    primary: [20136, 43692],
+    secondary: [50400, 53148],
+    total: [28251, 64718],
+  },
+  {
+    name: "Dover Court International",
+    site: "nordangliaeducation.com/dcis-singapore",
+    pathway: "British + IB",
+    location: "Dover Rd",
+    founded: 1972,
+    primary: [30198, 38106],
+    secondary: [43245, 47982],
+    total: [37467, 55251],
+  },
+  {
+    name: "Nexus International",
+    site: "nexus.edu.sg",
+    pathway: "British + IB",
+    location: "Aljunied Walk",
+    founded: 2011,
+    primary: [26600, 44800],
+    secondary: [45600, 50800],
+    total: [34813, 59013],
+  },
+  {
+    name: "ISS International",
+    site: "iss.edu.sg",
+    pathway: "IB pathway",
+    location: "Preston Rd",
+    founded: 1981,
+    primary: [25000, 25000],
+    secondary: [43472, 54430],
+    total: [31925, 61533],
+  },
+  {
+    name: "Overseas Family School",
+    site: "ofs.edu.sg",
+    pathway: "British + IB",
+    location: "Pasir Ris Heights",
+    founded: 1991,
+    primary: [35100, 35100],
+    secondary: [37500, 44800],
+    // https://ofs.edu.sg/admissions/fees/ — two semesters plus application and enrolment.
+    total: [20200, 47800],
+  },
+  {
+    name: "SJI International",
+    site: "sji-international.com.sg",
+    pathway: "British + IB",
+    location: "Thomson Rd",
+    founded: 2007,
+    primary: [37311, 37494],
+    secondary: [39062, 49284],
+    total: [47130, 65210],
+  },
+  {
+    name: "Hwa Chong International",
+    site: "hcis.edu.sg",
+    pathway: "IB pathway",
+    location: "Bukit Timah Rd",
+    founded: 2005,
+    primary: null,
+    secondary: [34880, 39240],
+    total: [42129, 46707],
+  },
+];

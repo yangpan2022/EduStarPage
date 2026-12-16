@@ -1,0 +1,58 @@
+{
+  "SG": {
+    "city": "Marina Bay",
+    "artist": "Nicolas Lannuzel",
+    "license": "CC BY-SA 2.0",
+    "url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Marina_Bay_Sands_and_the_skyline_of_the_Central_Business_District,_Singapore,_at_dusk_-_20120805.jpg"
+  },
+  "HK": {
+    "city": "Victoria Harbour",
+    "artist": "Haydn Hsin",
+    "license": "CC BY-SA 3.0",
+    "url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Hong_Kong_Skyline_viewed_from_Victoria_Peak.jpg"
+  },
+  "UK": {
+    "city": "London",
+    "artist": "Colin",
+    "license": "CC BY-SA 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Big_Ben_at_sunset_-_2014-10-27_17-30.jpg"
+  },
+  "US": {
+    "city": "New York City",
+    "artist": "Anthony Quintano",
+    "license": "CC BY 2.0",
+    "url": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:ESBandDowntown2015.jpg"
+  },
+  "CA": {
+    "city": "Toronto",
+    "artist": "Maksim Sokolov (maxergon.com)",
+    "license": "CC BY-SA 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Toronto_skyline_as_viewed_from_Ireland_Park.jpg"
+  },
+  "AU": {
+    "city": "Sydney",
+    "artist": "Romain Pontida",
+    "license": "CC BY-SA 2.0",
+    "url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Sydney_Harbour_bridge,_CBD_and_opera_house_after_sunset,_Sydney,_Australia.jpg"
+  },
+  "NL": {
+    "city": "Amsterdam",
+    "artist": "Basile Morin",
+    "license": "CC BY-SA 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Colorful_windows_and_canal_houses_at_blue_hour_with_water_reflection_in_Damrak_Amsterdam_Netherlands.jpg"
+  },
+  "JP": {
+    "city": "Tokyo",
+    "artist": "Kakidai",
+    "license": "CC BY-SA 3.0",
+    "url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Tokyo_Tower_Afterglow.JPG"
+  }
+}

@@ -1,0 +1,90 @@
+[
+  {
+    "id": "nus-engineering",
+    "country": "Singapore",
+    "countryZh": "新加坡",
+    "uni": "National University of Singapore",
+    "course": "Engineering",
+    "courseZh": "工程学"
+  },
+  {
+    "id": "ucl-pharmacology",
+    "country": "United Kingdom",
+    "countryZh": "英国",
+    "uni": "University College London",
+    "course": "BSc Pharmacology · Conditional",
+    "courseZh": "药理学理学学士 · 有条件录取"
+  },
+  {
+    "id": "ucsd-economics",
+    "country": "United States",
+    "countryZh": "美国",
+    "uni": "UC San Diego",
+    "course": "Business Economics",
+    "courseZh": "商业经济学"
+  },
+  {
+    "id": "melbourne-commerce",
+    "country": "Australia",
+    "countryZh": "澳大利亚",
+    "uni": "University of Melbourne",
+    "course": "Bachelor of Commerce",
+    "courseZh": "商学学士"
+  },
+  {
+    "id": "groningen-biology",
+    "country": "Netherlands",
+    "countryZh": "荷兰",
+    "uni": "University of Groningen",
+    "course": "Bachelor’s in Biology · Conditional",
+    "courseZh": "生物学本科 · 有条件录取"
+  },
+  {
+    "id": "ntu-business",
+    "country": "Singapore",
+    "countryZh": "新加坡",
+    "uni": "Nanyang Technological University",
+    "course": "Business · Single major",
+    "courseZh": "商科 · 单一主修"
+  },
+  {
+    "id": "kcl-political-economy",
+    "country": "United Kingdom",
+    "countryZh": "英国",
+    "uni": "King’s College London",
+    "course": "Political Economy BA/BSc · Conditional",
+    "courseZh": "政治经济学本科 · 有条件录取"
+  },
+  {
+    "id": "ucsb-economics",
+    "country": "United States",
+    "countryZh": "美国",
+    "uni": "UC Santa Barbara",
+    "course": "Pre-Economics",
+    "courseZh": "经济学预备专业"
+  },
+  {
+    "id": "uts-business",
+    "country": "Australia",
+    "countryZh": "澳大利亚",
+    "uni": "University of Technology Sydney",
+    "course": "Bachelor of Business",
+    "courseZh": "商业学学士"
+  },
+  {
+    "id": "smu-business",
+    "country": "Singapore",
+    "countryZh": "新加坡",
+    "uni": "Singapore Management University",
+    "course": "Bachelor of Business Management",
+    "courseZh": "工商管理学士"
+  },
+  {
+    "id": "ntu-blockchain",
+    "country": "Singapore",
+    "countryZh": "新加坡",
+    "uni": "Nanyang Technological University",
+    "course": "MSc Blockchain · Conditional",
+    "courseZh": "区块链理学硕士 · 有条件录取"
+  }
+]
