@@ -62,6 +62,7 @@ export default async function Guide(props: Props) {
     "international-school-fees-singapore",
     "international-school-rankings-singapore",
     "ib-vs-a-levels-singapore",
+    "singapore-ib-results-november-2026",
   ].includes(base);
   // Only reviewed Markdown from the repository is trusted to contain HTML.
   const markdown = await readFile("content/articles/" + slug + ".md", "utf8");

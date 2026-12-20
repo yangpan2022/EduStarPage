@@ -1,6 +1,40 @@
 export const origin = "https://edustarcorp.com";
 export const articles = [
   {
+    slug: "singapore-ib-results-november-2026",
+    updated: "2026-12-20",
+    image: "/images/articles/singapore-ib-results-november-2026.png",
+    en: {
+      title: "Singapore IB Results by School, November 2026",
+      category: "IB Diploma",
+      description:
+        "Singapore averaged 38.3 points. Compare five schools’ November 2026 IB Diploma averages and shares scoring 40 or more, verified on 20 December.",
+    },
+    zh: {
+      title: "2026 年 11 月新加坡 IB 成绩公布，五所学校平均分及高分占比",
+      category: "IB 文凭课程",
+      description:
+        "新加坡考生平均分为 38.3 分。根据截至 12 月 20 日的校方公告，比较五所学校的平均分及考获 40 分或以上的学生比例。",
+    },
+  },
+  {
+    slug: "ib-score-appeal",
+    updated: "2026-12-20",
+    image: "/images/articles/ib-score-appeal.png",
+    en: {
+      title: "How to Appeal an IB Score and Request a Re-mark",
+      category: "IB Diploma",
+      description:
+        "Use grade boundaries and university offer conditions to decide whether to request an IB re-mark. Check EUR deadlines, fees, risks and formal appeal steps.",
+    },
+    zh: {
+      title: "IB 成绩如何复核和申诉？申请流程、截止日期与降级风险",
+      category: "IB 文凭课程",
+      description:
+        "用大学录取条件和单科分数线判断是否值得申请 IB 重评，了解 EUR 申请期限、费用、退款条件及正式申诉流程。",
+    },
+  },
+  {
     slug: "nus-admission-requirements",
     updated: "2026-12-16",
     image: "/images/articles/nus-admission-requirements.png",
