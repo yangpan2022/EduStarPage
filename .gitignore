@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# course database and server settings: this repository is public, so they must never be committed
+/private/
+/public/data/course-finder.json

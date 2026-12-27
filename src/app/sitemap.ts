@@ -18,6 +18,8 @@ export default function sitemap() {
       "/singapore-international-school/",
       "/articles/",
       "/university-admission/",
+      "/university-admission/courses/",
+      "/university-admission/us-courses/",
       "/university-admission/major-exploration/",
       "/contact/",
     ].map((path) => ({ url: origin + path })),

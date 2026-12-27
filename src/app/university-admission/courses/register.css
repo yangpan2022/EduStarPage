@@ -1,0 +1,66 @@
+#gate {
+  width: min(500px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  height: fit-content;
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+  border: 0;
+  border-radius: 22px;
+  background: #fff;
+  color: #142540;
+  font: 15.5px/1.55 var(--font-sans);
+  box-shadow: 0 30px 80px #0b1a3359;
+}
+#gate::backdrop { background: #0b1a33a6; }
+#gate form { display: grid; gap: 14px; padding: 26px; }
+#gate .gate-head { display: flex; gap: 12px; align-items: start; justify-content: space-between; }
+#gate h2 { margin: 0; font: 400 28px/1.18 Georgia, "Songti SC", "Songti TC", serif; letter-spacing: -.02em; }
+#gate p { margin: 0; }
+#gate label { display: block; font-size: 14px; font-weight: 600; }
+#gate input:not([type="checkbox"]), #gate textarea {
+  display: block; width: 100%; min-height: 46px; margin-top: 5px; padding: 9px 12px;
+  border: 1px solid #b9c0cc; border-radius: 8px; background: #fff; font: 400 16px/1.4 var(--font-sans);
+}
+#gate textarea { min-height: 112px; resize: vertical; }
+#gate ::placeholder { color: #667085; }
+#gate :focus-visible { outline: 3px solid #bf893c; outline-offset: 2px; }
+#gate .gate-tick { display: flex; gap: 10px; align-items: start; font-weight: 400; }
+#gate .gate-tick input { width: 18px; height: 18px; margin: 2px 0 0; flex: none; accent-color: #102341; }
+#gate .gate-trap { position: absolute; left: -9999px; }
+#gate .gate-note { color: #535e72; font-size: 13px; }
+#gate .gate-problem { padding: 10px 12px; border-radius: 8px; background: #fdeeec; color: #a5261c; font-weight: 600; font-size: 14px; }
+#gate .gate-go { min-height: 48px; border: 0; border-radius: 32px; background: #ffc468; color: #102341; font: 700 15.5px var(--font-sans); cursor: pointer; }
+#gate .gate-go:disabled { opacity: .6; }
+#gate .gate-close { width: 44px; height: 44px; margin: -8px -8px 0 0; border: 0; background: none; font-size: 28px; line-height: 1; cursor: pointer; }
+#gate .gate-switch { display: flex; flex-wrap: wrap; gap: 4px 20px; justify-content: center; }
+#gate .gate-switch button { min-height: 40px; padding: 0; border: 0; background: none; font: 600 14px var(--font-sans); text-decoration: underline; text-underline-offset: 5px; cursor: pointer; }
+
+/* shared by both finders */
+.finder-top { display: flex; flex-wrap: wrap; gap: 8px 22px; align-items: center; justify-content: space-between; padding-block: 12px; background: #fff; border-bottom: 1px solid #e2ddd1; font: 600 14.5px var(--font-sans); color: #142540; }
+.finder-top nav { display: flex; flex-wrap: wrap; gap: 4px 22px; }
+.finder-top a, .finder-top button { display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: none; cursor: pointer; }
+.finder-top nav a { position: relative; }
+.finder-top a[aria-current]::after { content: ""; position: absolute; inset: auto 0 0; height: 3px; border-radius: 3px; background: #ffc468; }
+@media (prefers-reduced-motion: no-preference) {
+  /* each finder is its own page, so the line glides in from the side of the one just left */
+  .finder-top a[aria-current]::after { animation: finder-line .55s cubic-bezier(.32, .72, 0, 1); }
+  .finder-top a[aria-current]:first-child::after { --from: 60%; }
+  @keyframes finder-line { from { opacity: 0; transform: translateX(var(--from, -110%)) scaleX(.5); } }
+}
+.finder-top a:hover, .finder-top button:hover { text-decoration: underline; text-underline-offset: 6px; }
+.finder-top .who { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: center; font-weight: 500; }
+.course-finder #list > li.lock, .us-finder #list > li.lock { display: block; margin: 24px 0; padding: 0; border: 0; text-align: center; }
+.lock-in { padding: 28px 24px; border-radius: 16px; background: #f8f6f0; }
+/* over the blurred courses, see tease.js */
+.course-finder #list > li.lock.over, .us-finder #list > li.lock.over { position: relative; z-index: 1; height: 0; margin: 0; }
+.over .lock-in { position: absolute; top: 96px; left: 50%; width: min(540px, 100% - 24px); translate: -50%; background: #fff; box-shadow: 0 18px 50px #0b1a3330; }
+#list:has(> .dim) { cursor: pointer; }
+#list > li:not(.dim) { cursor: auto; }
+#list > .dim { user-select: none; filter: blur(6px); }
+#list > .dim:last-child { -webkit-mask: linear-gradient(#000 20%, transparent); mask: linear-gradient(#000 20%, transparent); }
+/* only one is blurred: leave room for the message */
+#list > .lock + .dim:last-child { margin-bottom: 130px; -webkit-mask: none; mask: none; }
+.lock h3 { font: 400 26px/1.2 Georgia, "Songti SC", "Songti TC", serif !important; }
+.lock .lock-in p { max-width: 46ch; margin: 8px auto 18px; }
+.finder-top a { color: #142540; }

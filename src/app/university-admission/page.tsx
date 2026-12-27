@@ -4,6 +4,7 @@ import Questionnaire from "./Questionnaire";
 import Link from "next/link";
 import { T } from "@/components/T";
 import Booking from "./Booking";
+import CoursePreview from "./CoursePreview";
 import WorldMap from "./WorldMap";
 import styles from "./admissions.module.css";
 
@@ -78,6 +79,7 @@ export default function UniversityAdmissionPage() {
         </div>
       </section>
       <WorldMap />
+      <CoursePreview />
       <OfferGallery />
       <section className={styles.cream}>
         <div className={"container-x " + styles.split}>
