@@ -41,6 +41,7 @@ export default function Header() {
         return {
           ...item,
           label: lang === "zh" ? item.labelZh : item.label,
+          href: lang === "zh" ? (item.hrefZh ?? item.href) : item.href,
           children: item.children?.map(localize),
         };
       }),

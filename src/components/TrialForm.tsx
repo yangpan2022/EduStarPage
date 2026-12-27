@@ -5,7 +5,11 @@ import { useLang } from "@/components/LanguageProvider";
 
 const courses = [
   { value: "IBDP (Diploma Programme)", en: "IBDP (Diploma Programme)", zh: "IBDP（文凭课程）" },
+  { value: "IGCSE", en: "IGCSE", zh: "IGCSE" },
+  { value: "IB MYP", en: "IB MYP", zh: "IB MYP" },
   { value: "A Level", en: "A Level", zh: "A Level" },
+  { value: "O-Level / SEC", en: "O-Level / SEC", zh: "O-Level / SEC" },
+  { value: "PSLE", en: "PSLE", zh: "PSLE" },
   { value: "Other Courses", en: "Other Courses", zh: "其他课程" },
 ];
 

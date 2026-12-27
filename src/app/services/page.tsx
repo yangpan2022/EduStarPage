@@ -1,36 +1,19 @@
 import type { Metadata } from "next";
 import Reveal from "@/components/Reveal";
 import { T } from "@/components/T";
-import { CtaSection, PageBanner, ServiceCard } from "@/components/sections";
-import { FaGlobeAsia, FaGraduationCap, FaSchool, FaUserGraduate } from "react-icons/fa";
+import CourseCards from "@/components/CourseCards";
+import { CtaSection, PageBanner, SectionHeading, ServiceCard } from "@/components/sections";
+import Link from "next/link";
+import { FaGraduationCap, FaUserGraduate } from "react-icons/fa";
 
 export const metadata: Metadata = {
-  title: "Services",
+  title: { absolute: "Tuition Centre Singapore | IB, IGCSE, PSLE, A-Level | EduStar" },
   description:
-    "International and Singapore government course tuition, university admission consulting, and primary/secondary school admission support.",
+    "MOE-registered tuition centre near Bugis. IB, IGCSE, PSLE, O-Level/SEC and A-Level tuition, plus university and school admission support. Free trial.",
+  alternates: { canonical: "/services/" },
 };
 
-const services = [
-  {
-    icon: <FaGlobeAsia aria-hidden />,
-    titleEn: "International Courses",
-    titleZh: "国际课程",
-    descriptionEn:
-      "IBDP, IGCSE, IB MYP/PYP & International A-Levels — globally recognized programmes with expert tuition and university pathway support.",
-    descriptionZh:
-      "IBDP、IGCSE、IB MYP/PYP 与国际 A-Level —— 全球认可的课程，配备专业教学与升学路径支持。",
-    href: "/internationalcourse",
-  },
-  {
-    icon: <FaSchool aria-hidden />,
-    titleEn: "Singapore Government Courses",
-    titleZh: "新加坡政府学校课程",
-    descriptionEn:
-      "MOE-aligned PSLE, O-Level & A-Level tuition with proven exam strategies and personalized academic support.",
-    descriptionZh:
-      "紧扣 MOE 大纲的 PSLE、O-Level 与 A-Level 辅导，提供经检验的应试策略与个性化支持。",
-    href: "/singaporegovernmentcourses",
-  },
+const admissions = [
   {
     icon: <FaGraduationCap aria-hidden />,
     titleEn: "University Admission Consulting",
@@ -51,23 +34,89 @@ const services = [
   },
 ];
 
+const steps = [
+  {
+    titleEn: "Tell us the course",
+    titleZh: "告诉我们课程",
+    en: "Send your child’s school, level, subject and exam board. A recent test paper helps too.",
+    zh: "告知孩子的学校、年级、科目与考试局，也欢迎附上近期试卷。",
+  },
+  {
+    titleEn: "Try a free lesson",
+    titleZh: "免费试听",
+    en: "Meet a teacher in the subject and see whether the teaching suits your child.",
+    zh: "与该科老师见面，看看教学方式是否适合孩子。",
+  },
+  {
+    titleEn: "Agree a study plan",
+    titleZh: "确定学习计划",
+    en: "Decide what to work on first, based on the trial and upcoming exams.",
+    zh: "根据试听情况与考试时间，确定优先学习的内容。",
+  },
+];
+
+const textLink =
+  "font-bold text-navy underline decoration-accent decoration-2 underline-offset-4 hover:text-tertiary";
+
 export default function ServicesPage() {
   return (
     <div>
       <PageBanner
         kicker={<T en="What We Offer" zh="我们的服务" />}
-        title={<T en="Our Educational Services" zh="我们的教育服务" />}
+        title={<T en="Tuition and Admissions Support in Singapore" zh="新加坡课程补习与升学指导" />}
         intro={
           <T
-            en="Personalised programmes and admissions guidance across international and Singapore local pathways."
-            zh="提供国际课程与新加坡本地升学路径的个性化课程与申请指导。"
+            en="Choose your child’s curriculum to see how it is assessed, what we teach and how to start with a free trial lesson."
+            zh="选择孩子就读的课程，了解考核方式、教学内容，并预约免费试听。"
           />
         }
       />
 
-      <section className="section-pad">
-        <div className="container-x grid gap-7 sm:grid-cols-2">
-          {services.map((service, index) => (
+      <section className="container-x pt-16">
+        <SectionHeading
+          align="left"
+          title={<T en="International School Tuition" zh="国际课程补习" />}
+          subtitle={
+            <T
+              en="For students taking the IB, IGCSE or International A-Levels."
+              zh="适合修读 IB、IGCSE 或国际 A-Level 的学生。"
+            />
+          }
+        />
+        <CourseCards hub="internationalcourse" />
+        <p className="mt-6">
+          <Link href="/internationalcourse/" className={textLink}>
+            <T en="Compare all international courses, including PYP" zh="查看所有国际课程（含 PYP）" />
+          </Link>
+        </p>
+      </section>
+
+      <section className="container-x pt-16">
+        <SectionHeading
+          align="left"
+          title={<T en="Singapore Local School Tuition" zh="新加坡本地课程补习" />}
+          subtitle={
+            <T
+              en="For primary, secondary and junior college students in MOE schools."
+              zh="适合就读政府中小学与初级学院的学生。"
+            />
+          }
+        />
+        <CourseCards hub="singaporegovernmentcourses" />
+        <p className="mt-6">
+          <Link href="/singaporegovernmentcourses/" className={textLink}>
+            <T en="See the local pathway from PSLE to A-Level" zh="了解从 PSLE 到 A-Level 的升学路径" />
+          </Link>
+        </p>
+      </section>
+
+      <section className="container-x pt-16">
+        <SectionHeading
+          align="left"
+          title={<T en="Admissions Support" zh="升学与入学指导" />}
+        />
+        <div className="mt-10 grid gap-7 sm:grid-cols-2">
+          {admissions.map((service, index) => (
             <Reveal key={service.titleEn} delay={index * 90}>
               <ServiceCard
                 icon={service.icon}
@@ -78,6 +127,27 @@ export default function ServicesPage() {
               />
             </Reveal>
           ))}
+        </div>
+      </section>
+
+      <section className="section-pad">
+        <div className="container-x">
+          <SectionHeading
+            align="left"
+            title={<T en="How to Get Started" zh="如何开始" />}
+          />
+          <ol className="mt-10 grid gap-5 md:grid-cols-3">
+            {steps.map((step, index) => (
+              <li key={step.titleEn} className="rounded-[16px] bg-mist p-6">
+                <h3 className="font-bold text-navy">
+                  {index + 1}. <T en={step.titleEn} zh={step.titleZh} />
+                </h3>
+                <p className="mt-2 text-[15px] leading-relaxed text-navy-2/85">
+                  <T en={step.en} zh={step.zh} />
+                </p>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 

@@ -166,3 +166,9 @@ html:not([data-lang="zh"]) [data-lang="zh"] {
   left: 0;
   transform: none;
 }
+
+/* Course pages: keep table labels as whole words on phones */
+.guide.course-guide td,
+.guide.course-guide th {
+  overflow-wrap: break-word;
+}
