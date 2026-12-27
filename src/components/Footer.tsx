@@ -8,6 +8,8 @@ import {
 } from "react-icons/fa";
 import { site } from "@/lib/site";
 import { T } from "@/components/T";
+import CourseLink from "@/components/CourseLink";
+import { mainCourses } from "@/lib/courses";
 
 const footerLinks = [
   { label: "About Us", labelZh: "关于我们", href: "/about-us" },
@@ -28,7 +30,7 @@ export default function Footer() {
   return (
     <footer className="mt-auto">
       <div className="footer-gradient text-white">
-        <div className="container-x grid gap-12 py-14 md:grid-cols-2 lg:grid-cols-3">
+        <div className="container-x grid gap-12 py-14 md:grid-cols-2 lg:grid-cols-4">
           <div>
             <Image
               src="/images/logo-full.png"
@@ -55,6 +57,22 @@ export default function Footer() {
                   >
                     <T en={link.label} zh={link.labelZh} />
                   </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <nav aria-label="Courses">
+            <h3 className="mb-5 text-lg font-semibold text-white">
+              <T en="Courses" zh="课程" />
+            </h3>
+            <ul className="flex flex-col gap-3">
+              {mainCourses.map((course) => (
+                <li key={course.slug}>
+                  <CourseLink
+                    course={course}
+                    className="text-[15px] text-white/85 transition-colors hover:text-accent"
+                  />
                 </li>
               ))}
             </ul>

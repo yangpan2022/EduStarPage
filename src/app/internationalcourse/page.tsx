@@ -3,12 +3,14 @@ import Image from "next/image";
 import type { ReactNode } from "react";
 import Reveal from "@/components/Reveal";
 import { T } from "@/components/T";
+import CourseCards, { CourseButton } from "@/components/CourseCards";
 import { CtaSection, PageBanner, SectionHeading } from "@/components/sections";
 
 export const metadata: Metadata = {
-  title: "International Course",
+  title: { absolute: "IB, IGCSE & A-Level Tuition Singapore | EduStar" },
   description:
-    "IBDP, IGCSE, IB MYP/PYP and International A-Levels — world-class tuition that prepares students for global universities.",
+    "International school tuition in Singapore for IBDP, IGCSE, International A-Level, MYP and PYP. Compare courses and book a free trial lesson.",
+  alternates: { canonical: "/internationalcourse/" },
 };
 
 function CourseBlock({
@@ -16,12 +18,14 @@ function CourseBlock({
   image,
   alt,
   reverse = false,
+  slug,
   children,
 }: {
   title: ReactNode;
   image: string;
   alt: string;
   reverse?: boolean;
+  slug: string;
   children: ReactNode;
 }) {
   return (
@@ -32,6 +36,7 @@ function CourseBlock({
           <div className="mt-4 space-y-4 text-[15px] leading-relaxed text-navy-2/90 sm:text-base">
             {children}
           </div>
+          <CourseButton slug={slug} />
         </div>
         <div
           className={`overflow-hidden rounded-[16px] shadow-[0_18px_45px_rgba(26,29,79,0.15)] ${
@@ -56,7 +61,7 @@ export default function InternationalCoursePage() {
     <div>
       <PageBanner
         kicker={<T en="Global Pathways" zh="全球升学路径" />}
-        title={<T en="International Courses" zh="国际课程" />}
+        title={<T en="International School Tuition in Singapore" zh="新加坡国际课程补习" />}
         intro={
           <T
             en="Edu Star offers world-class programmes in IBDP, IGCSE, IB MYP/PYP, and International A-Levels — designed to prepare students for global universities and lifelong success."
@@ -65,12 +70,18 @@ export default function InternationalCoursePage() {
         }
       />
 
+      <section className="container-x pt-16">
+        <SectionHeading title={<T en="Choose Your Course" zh="选择课程" />} />
+        <CourseCards hub="internationalcourse" />
+      </section>
+
       <section className="section-pad">
         <div className="container-x space-y-20">
           <CourseBlock
             title={<T en="IBDP Programme" zh="IBDP 课程" />}
             image="/images/course-ibdp.jpg"
             alt="IBDP Programme"
+            slug="ib-tuition-singapore"
           >
             <p>
               <T
@@ -90,6 +101,7 @@ export default function InternationalCoursePage() {
             title={<T en="International A-Level Course" zh="国际 A-Level 课程" />}
             image="/images/course-alevel.webp"
             alt="International A-Level"
+            slug="international-a-level-tuition-singapore"
             reverse
           >
             <p>
@@ -110,6 +122,7 @@ export default function InternationalCoursePage() {
             title={<T en="IB MYP Course" zh="IB MYP 课程" />}
             image="/images/course-myp.jpg"
             alt="IB MYP"
+            slug="ib-myp-tuition-singapore"
           >
             <p>
               <T
@@ -135,8 +148,8 @@ export default function InternationalCoursePage() {
               <Reveal>
                 <article className="flex h-full flex-col overflow-hidden rounded-[16px] bg-white shadow-[0_14px_35px_rgba(26,29,79,0.1)]">
                   <Image
-                    src="/images/classroom.jpg"
-                    alt="IB PYP"
+                    src="/images/centre-books.webp"
+                    alt="Bookshelves at the EduStar centre"
                     width={800}
                     height={533}
                     className="h-56 w-full object-cover"
@@ -157,8 +170,8 @@ export default function InternationalCoursePage() {
               <Reveal delay={120}>
                 <article className="flex h-full flex-col overflow-hidden rounded-[16px] bg-white shadow-[0_14px_35px_rgba(26,29,79,0.1)]">
                   <Image
-                    src="/images/course-igcse.jpg"
-                    alt="IGCSE"
+                    src="/images/centre-study-room.webp"
+                    alt="Students studying at the EduStar centre"
                     width={800}
                     height={533}
                     className="h-56 w-full object-cover"
@@ -173,6 +186,7 @@ export default function InternationalCoursePage() {
                         zh="Edu Star 的 IGCSE 课程采用严谨且国际认可的课程体系，为学生取得全球化学业成功做准备。课程注重夯实基础知识、培养批判性思维与问题解决能力，确保学生为 A-Level、IB 及其他高阶学习做好充分准备，为全球大学申请铺平道路。"
                       />
                     </p>
+                    <CourseButton slug="igcse-tuition-singapore" />
                   </div>
                 </article>
               </Reveal>

@@ -57,10 +57,11 @@ export function useLang() {
 export default function LanguageProvider({ children }: { children: ReactNode }) {
   const path = usePathname().replace(/\/$/, "");
   const router = useRouter();
-  const article = path.startsWith("/articles/");
+  // These sections publish each language at its own URL (/page and /page-zh).
+  const ownUrl = /^\/(articles|internationalcourse|singaporegovernmentcourses)\/./.test(path);
   const saved = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 
-  const lang = article ? (path.endsWith("-zh") ? "zh" : "en") : saved;
+  const lang = ownUrl ? (path.endsWith("-zh") ? "zh" : "en") : saved;
 
   useEffect(() => {
     document.documentElement.lang = lang === "zh" ? "zh-Hans" : "en";
@@ -68,7 +69,7 @@ export default function LanguageProvider({ children }: { children: ReactNode }) 
   }, [lang]);
 
   const setLang = useCallback((next: Lang) => {
-    if (article && next !== lang) {
+    if (ownUrl && next !== lang) {
       router.push(path.replace(/-zh$/, "") + (next === "zh" ? "-zh/" : "/"));
     }
     try {
@@ -78,7 +79,7 @@ export default function LanguageProvider({ children }: { children: ReactNode }) 
     }
     document.documentElement.setAttribute("data-lang", next);
     window.dispatchEvent(new Event(CHANGE_EVENT));
-  }, [article, lang, path, router]);
+  }, [ownUrl, lang, path, router]);
 
   const t = useCallback(<V,>(en: V, zh: V): V => (lang === "zh" ? zh : en), [lang]);
 

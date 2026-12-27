@@ -2,12 +2,14 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Reveal from "@/components/Reveal";
 import { T } from "@/components/T";
-import { CtaSection, PageBanner } from "@/components/sections";
+import CourseCards, { CourseButton } from "@/components/CourseCards";
+import { CtaSection, PageBanner, SectionHeading } from "@/components/sections";
 
 export const metadata: Metadata = {
-  title: "Singapore Government Courses",
+  title: { absolute: "PSLE, O-Level/SEC & A-Level Tuition Singapore | EduStar" },
   description:
-    "MOE-aligned PSLE, O-Level and A-Level tuition that supports students at every stage of Singapore’s local education pathway.",
+    "Tuition for Singapore local schools: PSLE, O-Level and the new SEC from 2027, and JC A-Level. Compare stages and book a free trial lesson.",
+  alternates: { canonical: "/singaporegovernmentcourses/" },
 };
 
 const stages: {
@@ -17,6 +19,7 @@ const stages: {
   bodyZh: ReactNode;
   supportEn: string;
   supportZh: string;
+  slug: string;
 }[] = [
   {
     titleEn: "Primary School (P1–P6)",
@@ -25,61 +28,63 @@ const stages: {
       <p>
         Students build foundational skills in English, Mathematics, Science, and Mother Tongue. At
         the end of Primary 6, they sit for the{" "}
-        <strong>Primary School Leaving Examination (PSLE)</strong>, which determines their placement
-        into secondary school streams.
+        <strong>Primary School Leaving Examination (PSLE)</strong>, which is used to place them in
+        secondary schools through Posting Groups 1, 2 and 3.
       </p>
     ),
     bodyZh: (
       <p>
         学生在英语、数学、科学与母语方面打下基础。小学六年级结束时参加
-        <strong>小学离校考试（PSLE）</strong>，该成绩决定其升入中学的课程分流。
+        <strong>小学离校考试（PSLE）</strong>，该成绩用于通过派位组别 1、2、3 分配中学。
       </p>
     ),
     supportEn:
       "MOE-aligned PSLE tuition with targeted practice, exam strategies, and confidence-building for all core subjects.",
     supportZh: "紧扣 MOE 大纲的 PSLE 辅导，针对核心科目提供专项练习、应试策略与信心培养。",
+    slug: "psle-tuition-singapore",
   },
   {
-    titleEn: "Secondary School – Express Stream",
-    titleZh: "中学 —— 快捷课程",
+    titleEn: "Secondary School (Full Subject-Based Banding)",
+    titleZh: "中学（全面科目编班）",
     bodyEn: (
       <p>
-        Based on PSLE results, students enter the <strong>Express stream</strong>, a 4-year programme
-        leading to the <strong>Singapore-Cambridge GCE O-Level</strong> examinations. The curriculum
-        emphasizes academic rigor across English, Mathematics, Sciences, and Humanities.
+        The Express and Normal streams have been replaced by{" "}
+        <strong>Full Subject-Based Banding</strong>. Students can take subjects at G1, G2 or G3,
+        according to their strengths, with G3 comparable to the former Express level.
       </p>
     ),
     bodyZh: (
       <p>
-        根据 PSLE 成绩，学生进入<strong>快捷课程</strong>，这是为期四年的课程，最终参加
-        <strong>新加坡剑桥 GCE O-Level</strong>
-        考试。课程强调英语、数学、科学与人文等学科的学术严谨性。
+        快捷与普通源流已由<strong>全面科目编班</strong>取代。学生可根据自身强项，以 G1、G2 或 G3
+        级别修读各科，其中 G3 相当于以往的快捷课程水平。
       </p>
     ),
     supportEn:
-      "Subject mastery and exam-focused strategies to help students excel in O-Level subjects and build strong academic foundations.",
-    supportZh:
-      "注重学科掌握与应试策略，帮助学生在 O-Level 各科取得优异成绩，并打下扎实的学术基础。",
+      "Subject teaching at the level your child takes in school, with a clear check of the gaps before any move from G2 to G3.",
+    supportZh: "按孩子在校修读的级别授课，并在从 G2 升至 G3 之前先评估知识缺口。",
+    slug: "o-level-tuition-singapore",
   },
   {
-    titleEn: "Singapore GCE O-Level",
-    titleZh: "新加坡 GCE O-Level",
+    titleEn: "O-Level and the New SEC Examination",
+    titleZh: "O-Level 与全新 SEC 考试",
     bodyEn: (
       <p>
-        Taken at the end of Secondary 4, the O-Level exams determine eligibility for post-secondary
-        institutions such as Junior Colleges (JC), Polytechnics, or ITE. Strong performance opens
-        pathways to university through the A-Level route or direct Polytechnic diplomas.
+        From 2027, the{" "}
+        <strong>Singapore-Cambridge Secondary Education Certificate (SEC)</strong> replaces the GCE
+        O-Level and N-Level examinations. Results are used to apply to Junior Colleges (JC),
+        Millennia Institute, polytechnics and ITE.
       </p>
     ),
     bodyZh: (
       <p>
-        O-Level 考试在中学四年级末举行，决定学生能否进入初级学院（JC）、理工学院或 ITE
-        等后中学学府。成绩优异者可通过 A-Level 路径或理工学院文凭升入大学。
+        自 2027 年起，<strong>新加坡剑桥中学教育证书（SEC）</strong>取代 GCE O 水准与 N
+        水准考试。学生凭成绩申请初级学院（JC）、励仁高中、理工学院或工艺教育学院（ITE）。
       </p>
     ),
     supportEn:
-      "Comprehensive O-Level preparation with past-year paper drills, key concept reinforcement, and exam technique training.",
-    supportZh: "全面的 O-Level 备考，包括历年真题训练、核心概念巩固与应试技巧培训。",
+      "Exam preparation with topic practice, past-paper questions that still match the syllabus, and exam technique.",
+    supportZh: "提供专题练习、符合现行考纲的历年试题训练与应试技巧。",
+    slug: "o-level-tuition-singapore",
   },
   {
     titleEn: "Singapore GCE A-Level",
@@ -102,6 +107,7 @@ const stages: {
       "Expert A-Level tuition with in-depth content coverage, critical thinking development, and rigorous exam preparation to achieve top grades.",
     supportZh:
       "专业的 A-Level 辅导，深入覆盖课程内容，培养批判性思维，并提供严谨的备考训练以取得优异成绩。",
+    slug: "a-level-tuition-singapore",
   },
 ];
 
@@ -110,7 +116,7 @@ export default function SingaporeGovernmentCoursesPage() {
     <div>
       <PageBanner
         kicker={<T en="Local Pathways" zh="本地升学路径" />}
-        title={<T en="Singapore’s Local Educational Pathway" zh="新加坡本地教育路径" />}
+        title={<T en="PSLE, O-Level/SEC and A-Level Tuition" zh="PSLE、O-Level/SEC 与 A-Level 补习" />}
         intro={
           <T
             en="From PSLE to A-Levels — structured, exam-focused support at every milestone of the MOE system."
@@ -119,8 +125,16 @@ export default function SingaporeGovernmentCoursesPage() {
         }
       />
 
+      <section className="container-x pt-16">
+        <SectionHeading title={<T en="Choose Your Course" zh="选择课程" />} />
+        <CourseCards hub="singaporegovernmentcourses" />
+      </section>
+
       <section className="section-pad">
         <div className="container-x space-y-7">
+          <h2 className="pb-4 text-center text-2xl font-bold text-navy sm:text-3xl">
+            <T en="Singapore’s Local Education Pathway" zh="新加坡本地教育路径" />
+          </h2>
           {stages.map((stage, index) => (
             <Reveal key={stage.titleEn} delay={index * 80}>
               <article className="relative rounded-[16px] border-l-4 border-accent bg-white py-8 pl-20 pr-8 shadow-[0_12px_32px_rgba(26,29,79,0.08)] sm:pl-24">
@@ -139,6 +153,7 @@ export default function SingaporeGovernmentCoursesPage() {
                   </strong>
                   <T en={stage.supportEn} zh={stage.supportZh} />
                 </p>
+                <CourseButton slug={stage.slug} />
               </article>
             </Reveal>
           ))}
@@ -149,8 +164,8 @@ export default function SingaporeGovernmentCoursesPage() {
         title={<T en="Master Each Stage with Edu Star" zh="与 Edu Star 一起攻克每个阶段" />}
         description={
           <T
-            en="As an MOE-registered education centre, we provide personalized, exam-focused tuition for PSLE, O-Level, and A-Level — helping students build strong foundations and achieve top results at every milestone."
-            zh="作为 MOE 注册教育中心，我们为 PSLE、O-Level 与 A-Level 提供个性化、以考试为重点的辅导，帮助学生在每个里程碑打好基础并取得优异成绩。"
+            en="As an MOE-registered education centre, we provide personalized, exam-focused tuition for PSLE, O-Level/SEC and A-Level — helping students build strong foundations and achieve top results at every milestone."
+            zh="作为 MOE 注册教育中心，我们为 PSLE、O-Level/SEC 与 A-Level 提供个性化、以考试为重点的辅导，帮助学生在每个里程碑打好基础并取得优异成绩。"
           />
         }
         buttonLabel={<T en="WhatsApp Us" zh="WhatsApp 联系我们" />}

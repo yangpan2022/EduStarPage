@@ -32,8 +32,15 @@ export type NavItem = {
   label: string;
   labelZh: string;
   href: string;
+  /** Separate Chinese URL, for pages that have one. */
+  hrefZh?: string;
   children?: NavItem[];
 };
+
+/** Course pages have one URL per language: /path and /path-zh. */
+function course(label: string, labelZh: string, href: string): NavItem {
+  return { label, labelZh, href, hrefZh: href + "-zh" };
+}
 
 export const nav: NavItem[] = [
   { label: "Home", labelZh: "首页", href: "/" },
@@ -51,11 +58,38 @@ export const nav: NavItem[] = [
     labelZh: "服务项目",
     href: "/services",
     children: [
-      { label: "International Course", labelZh: "国际课程", href: "/internationalcourse" },
+      {
+        label: "International Courses",
+        labelZh: "国际课程",
+        href: "/internationalcourse",
+        children: [
+          course("IB Diploma (IBDP)", "IB 文凭课程", "/internationalcourse/ib-tuition-singapore"),
+          course("IGCSE", "IGCSE", "/internationalcourse/igcse-tuition-singapore"),
+          course(
+            "International A-Level",
+            "国际 A-Level",
+            "/internationalcourse/international-a-level-tuition-singapore",
+          ),
+          course("IB MYP", "IB MYP", "/internationalcourse/ib-myp-tuition-singapore"),
+        ],
+      },
       {
         label: "Singapore Government Courses",
         labelZh: "新加坡政府学校课程",
         href: "/singaporegovernmentcourses",
+        children: [
+          course("PSLE", "PSLE 小六会考", "/singaporegovernmentcourses/psle-tuition-singapore"),
+          course(
+            "O-Level / SEC",
+            "O-Level / SEC",
+            "/singaporegovernmentcourses/o-level-tuition-singapore",
+          ),
+          course(
+            "A-Level (JC)",
+            "A-Level（初院）",
+            "/singaporegovernmentcourses/a-level-tuition-singapore",
+          ),
+        ],
       },
       { label: "University Admission", labelZh: "大学申请", href: "/university-admission" },
       {

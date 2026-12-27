@@ -680,3 +680,227 @@ a.paper:hover {
     }
   }
 }
+.finder {
+  padding-block: clamp(4rem, 7vw, 7rem) clamp(2.5rem, 4vw, 4rem);
+  background: #f8f6f0;
+  text-align: center;
+  overflow: hidden;
+}
+.places {
+  position: relative;
+  display: inline-flex;
+  max-width: 100%;
+  margin: 1.8rem auto 0;
+  padding: 4px;
+  border: 1px solid #d9d4c7;
+  border-radius: 30px;
+}
+/* the highlight: one shape that moves, placed by CoursePreview.tsx */
+.places::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--w, 0);
+  height: var(--h, 0);
+  border-radius: 30px;
+  background: #102341;
+  transform: translate(var(--x, 0), var(--y, 0));
+}
+.places label {
+  position: relative;
+  cursor: pointer;
+}
+.places input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.places span {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  min-height: 44px;
+  padding: 0.5rem 1.4rem;
+  border-radius: 30px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.35;
+  transition: color 0.35s;
+}
+.places input:checked + span {
+  color: #fff;
+}
+.swap {
+  display: inline-block;
+}
+.places input:focus-visible + span {
+  outline: 3px solid #bf893c;
+  outline-offset: 2px;
+}
+.places + p {
+  margin: 1rem 0 1.4rem;
+  color: #465165;
+}
+.search {
+  display: flex;
+  max-width: 40rem;
+  margin: auto;
+  padding: 0.45rem;
+  background: #fff;
+  border-radius: 40px;
+  box-shadow: 0 12px 40px #18203517;
+  transition: box-shadow 0.3s;
+}
+.search:focus-within {
+  box-shadow:
+    0 0 0 2px var(--gold),
+    0 16px 45px #18203524;
+}
+.search input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.8rem 1.4rem;
+  background: none;
+  font-size: 1.05rem;
+  outline: none;
+}
+.search input::placeholder {
+  color: #5d6779;
+}
+.search button {
+  padding: 0.8rem 1.8rem;
+  border-radius: 40px;
+  background: var(--gold);
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+.search button:hover {
+  background: #ffda91;
+}
+.topics {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem 1.8rem;
+  margin-top: 1.5rem;
+}
+.topics a {
+  padding: 0.6rem 0;
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-decoration: underline transparent;
+  text-underline-offset: 6px;
+  transition: text-decoration-color 0.3s;
+}
+.topics a:hover {
+  text-decoration-color: #cb943d;
+}
+.logos {
+  display: grid;
+  gap: 1rem;
+  margin-top: clamp(2.2rem, 4vw, 3.5rem);
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+.logos > div {
+  display: flex;
+  width: max-content;
+}
+.logos span {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 156px;
+  height: 84px;
+  margin-right: 1rem;
+  padding: 14px 18px;
+  background: #fff;
+  border-radius: 10px;
+}
+.logos span[data-dark] {
+  background: #102341;
+}
+.logos img {
+  max-width: 100%;
+  max-height: 56px;
+}
+.pause {
+  margin-top: 1.2rem;
+  padding: 0.5rem;
+  font-size: 0.76rem;
+  color: #5d6779;
+  cursor: pointer;
+}
+.pause:hover {
+  text-decoration: underline;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .places[data-ready]::before {
+    transition:
+      transform 0.5s cubic-bezier(0.32, 0.72, 0, 1),
+      width 0.5s cubic-bezier(0.32, 0.72, 0, 1),
+      height 0.5s cubic-bezier(0.32, 0.72, 0, 1);
+  }
+  .places[data-ready] + p .swap {
+    animation: settle 0.45s cubic-bezier(0.22, 0.8, 0.3, 1);
+  }
+  .logos > div {
+    animation: drift 110s linear infinite;
+  }
+  .logos > div:last-child {
+    animation-direction: reverse;
+  }
+  .logos:hover > div,
+  .logos[data-paused="true"] > div {
+    animation-play-state: paused;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pause {
+    display: none;
+  }
+}
+@keyframes settle {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+@keyframes drift {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (max-width: 760px) {
+  .places {
+    display: grid;
+    border-radius: 27px;
+  }
+  .places::before {
+    border-radius: 23px;
+  }
+  .places span {
+    padding-inline: 0.8rem;
+  }
+  /* room for two lines, so the search box does not jump */
+  .places + p {
+    min-height: 3.2em;
+  }
+  .search input {
+    padding-inline: 1rem 0.5rem;
+    font-size: 1rem;
+  }
+  .search button {
+    padding-inline: 1.3rem;
+  }
+  .logos span {
+    width: 124px;
+    height: 70px;
+    padding: 12px 14px;
+  }
+  .logos img {
+    max-height: 46px;
+  }
+}
