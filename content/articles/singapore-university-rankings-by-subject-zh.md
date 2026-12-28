@@ -50,3 +50,5 @@
 3. 看申请实习前能否修完这些课。如果其中一条路径的关键课程要到毕业年才能选，选择可能就很清楚了。
 
 接下来核对 [NUS 申请条件](/articles/nus-admission-requirements-zh/)、[各校申请日期](/articles/singapore-university-application-deadlines-2027-zh/)和[学费津贴后的预算](/articles/singapore-moe-tuition-grant-zh/)。
+
+想进一步了解三校的学位安排，可对照[计算机科学](/articles/nus-vs-ntu-vs-smu-computer-science-zh/)和[商科主修](/articles/nus-vs-ntu-vs-smu-business-zh/)指南。

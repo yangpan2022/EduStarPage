@@ -48,3 +48,7 @@ Keep separate calendar reminders for the application, supporting documents and a
 If your route requires a test score, compare the [SAT test and score release dates](/articles/sat-test-dates-singapore-2027/) with your submission deadline.
 
 Check the [NUS requirements for your qualification](/articles/nus-admission-requirements/).
+
+Before submitting, check [how many choices you can rank](/articles/nus-ntu-smu-how-many-course-choices/). Check the documents for each university below.
+
+[NUS](/articles/nus-application-documents/), [NTU](/articles/ntu-application-documents/), [SMU](/articles/smu-application-documents/).

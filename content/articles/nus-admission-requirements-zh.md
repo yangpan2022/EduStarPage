@@ -49,3 +49,5 @@
 ## 达到最低要求就能录取吗？
 
 达到申请条件仍需参与竞争。建议为每个志愿列出所需科目、级别、笔试和面试。例如，IB 学生仅写“数学”并不足够，还需核实是 AA 还是 AI，以及 HL 或 SL。筛选出符合条件的专业后，再比较[学科排名](/articles/singapore-university-rankings-by-subject-zh/)与[学费津贴后的实际支出](/articles/singapore-moe-tuition-grant-zh/)。
+
+可按[NUS 先修科目指南](/articles/nus-subject-prerequisites-zh/)核对 IB 数学等级对选专业的影响。

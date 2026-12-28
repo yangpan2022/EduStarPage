@@ -50,3 +50,5 @@ For the student choosing between the third- and fourth-ranked AI departments, tr
 3. Check whether you could complete those classes before applying for internships. If one route depends on an elective you cannot take until final year, that may settle the decision.
 
 Next, check [NUS subject requirements](/articles/nus-admission-requirements/), compare [application deadlines](/articles/singapore-university-application-deadlines-2027/) and price each offer using the [MOE Tuition Grant guide](/articles/singapore-moe-tuition-grant/).
+
+Compare the degree structures for [computer science](/articles/nus-vs-ntu-vs-smu-computer-science/) and [business](/articles/nus-vs-ntu-vs-smu-business/) at NUS, NTU and SMU.

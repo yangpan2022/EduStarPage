@@ -26,6 +26,10 @@ export function ArticlePhoto({
     );
   }
   const { src, author, source, en, zh } = photo;
+  const license = "license" in photo ? photo.license : "CC BY-SA 4.0";
+  const licenseUrl = "licenseUrl" in photo
+    ? photo.licenseUrl
+    : "https://creativecommons.org/licenses/by-sa/4.0/";
   const credit = lang === "zh" ? "摄影" : "Photo";
   const label = lang ? photo[lang] : <T en={en} zh={zh} />;
   return (
@@ -72,9 +76,9 @@ export function ArticlePhoto({
         {" · "}
         <a
           className="underline underline-offset-2"
-          href="https://creativecommons.org/licenses/by-sa/4.0/"
+          href={licenseUrl}
         >
-          CC BY-SA 4.0
+          {license}
         </a>
         {lang ? (
           lang === "zh" ? (
