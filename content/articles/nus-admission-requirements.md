@@ -49,3 +49,5 @@ Graduating students normally submit five semesters of results. If an internship 
 ## Is meeting the minimum enough?
 
 No. For every degree on your shortlist, record the required subject, its level and any interview or test. For example, “I take maths” leaves out the two things an IB applicant needs to check first — the maths syllabus and whether it is HL or SL. Once you have an eligible shortlist, compare [subject rankings](/articles/singapore-university-rankings-by-subject/) and [fees after the Tuition Grant](/articles/singapore-moe-tuition-grant/).
+
+Use the [NUS subject guide](/articles/nus-subject-prerequisites/) to check how changing an IB maths level affects your options.

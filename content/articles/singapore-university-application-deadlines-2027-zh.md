@@ -48,3 +48,7 @@ SMU 的截止时间为**新加坡时间晚上 11:59**。NUS 和 NTU 的具体时
 若申请需要 SAT 成绩，请把 [SAT 考试及出分日期](/articles/sat-test-dates-singapore-2027-zh/) 与学校的成绩提交期限逐一对照。
 
 按学历核对 [NUS 申请要求](/articles/nus-admission-requirements-zh/)。
+
+提交前，先确认[各校可填的志愿数量](/articles/nus-ntu-smu-how-many-course-choices-zh/)，再分校核对申请材料。
+
+[NUS](/articles/nus-application-documents-zh/)、[NTU](/articles/ntu-application-documents-zh/)、[SMU](/articles/smu-application-documents-zh/)。
